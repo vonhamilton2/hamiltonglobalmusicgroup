@@ -165,7 +165,7 @@ nav a:hover{color:var(--gold)}
     <div class="copy">
       <p class="label">Our foundation</p>
       <h1 class="words"><span class="w" style="--d:.35s">Excellence.</span> <span class="w" style="--d:.6s">Integrity.</span> <span class="w" style="--d:.85s">Artistic&nbsp;Vision.</span></h1>
-      <p class="lede">Where purpose meets sound. Hamilton Global Music Group was founded with a simple belief: <strong>music carries assignment</strong>, and when artists are supported with clarity, structure, and vision, their sound reaches the world with power and impact.</p>
+      <p class="lede">Where purpose meets sound. Hamilton Global Music Group was founded with a simple belief: <strong>music impacts the world</strong>, and when artists are supported with clarity, structure, and vision, their sound reaches the world with power and impact.</p>
       <div class="acts">
         <a class="btn b1" href="#talent">Join the talent pool</a>
         <a class="btn b2" href="#services">Our services</a>
@@ -178,6 +178,24 @@ nav a:hover{color:var(--gold)}
       <div class="cap"><b>Founder &amp; CEO</b><i>Dr. Von Hamilton II</i></div>
     </div>
   </div>
+</section>
+
+<style>
+.genres{border-block:1px solid var(--line);background:#0e0d0b;padding:22px 0;overflow:hidden;position:relative}
+.genres::before,.genres::after{content:"";position:absolute;top:0;bottom:0;width:12%;z-index:1;pointer-events:none}
+.genres::before{left:0;background:linear-gradient(90deg,#0e0d0b,transparent)}.genres::after{right:0;background:linear-gradient(-90deg,#0e0d0b,transparent)}
+.genres .lead{max-width:none;padding-inline:16px;text-align:center;font:400 12px "Jost",sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin:0 auto 14px}
+.genres .track{display:flex;width:max-content;animation:marquee 48s linear infinite}
+.genres .track:hover{animation-play-state:paused}
+.genres .set{display:flex;align-items:center;gap:28px;padding-right:28px}
+.genres span{font:italic 500 clamp(24px,2.6vw,34px)/1 "Cormorant Garamond",serif;color:var(--ink);white-space:nowrap}
+.genres i{width:7px;height:7px;transform:rotate(45deg);background:var(--goldg);flex:none}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.genres .track{animation:none;flex-wrap:wrap;justify-content:center;width:auto}.genres .set+.set{display:none}}
+</style>
+<section class="genres" aria-label="Genres we serve">
+  <p class="lead">Every genre. Every artist. One standard of excellence.</p>
+  <div class="track"><div class="set"><span>Hip-Hop</span><i aria-hidden="true"></i><span>R&amp;B</span><i aria-hidden="true"></i><span>Pop</span><i aria-hidden="true"></i><span>Soul</span><i aria-hidden="true"></i><span>Gospel</span><i aria-hidden="true"></i><span>Country</span><i aria-hidden="true"></i><span>Rock</span><i aria-hidden="true"></i><span>Jazz</span><i aria-hidden="true"></i><span>Afrobeats</span><i aria-hidden="true"></i><span>Latin</span><i aria-hidden="true"></i><span>Alternative</span><i aria-hidden="true"></i><span>Electronic</span><i aria-hidden="true"></i><span>Singer-Songwriter</span><i aria-hidden="true"></i><span>Indie</span><i aria-hidden="true"></i></div><div class="set" aria-hidden="true"><span>Hip-Hop</span><i aria-hidden="true"></i><span>R&amp;B</span><i aria-hidden="true"></i><span>Pop</span><i aria-hidden="true"></i><span>Soul</span><i aria-hidden="true"></i><span>Gospel</span><i aria-hidden="true"></i><span>Country</span><i aria-hidden="true"></i><span>Rock</span><i aria-hidden="true"></i><span>Jazz</span><i aria-hidden="true"></i><span>Afrobeats</span><i aria-hidden="true"></i><span>Latin</span><i aria-hidden="true"></i><span>Alternative</span><i aria-hidden="true"></i><span>Electronic</span><i aria-hidden="true"></i><span>Singer-Songwriter</span><i aria-hidden="true"></i><span>Indie</span><i aria-hidden="true"></i></div></div>
 </section>
 
 <style>
@@ -194,11 +212,11 @@ nav a:hover{color:var(--gold)}
       <p class="label">What we stand for</p>
       <h2>Building careers that <em>last a lifetime.</em></h2>
       <div class="rule"></div>
-      <p>We walk alongside artists to help them strengthen their craft, refine their voice, and navigate the industry with confidence. Our heart is to cultivate an environment where creativity thrives, identity is affirmed, and artists develop into the fullest expression of who they are meant to be.</p>
+      <p>We walk alongside artists to help them strengthen their craft, refine their voice, and navigate the industry with confidence. Our goal is to cultivate an environment where creativity thrives, identity is affirmed, and artists develop into the fullest expression of who they are meant to be.</p>
     </div>
     <div>
-      <ul class="vals"><li>Authentic artistry</li><li>Purpose-driven creativity</li><li>Strong industry strategy</li><li>Long-term growth and development</li><li>Integrity in relationships and business</li></ul>
-      <p class="pull">At HGMG, talent matters, but so do character, stewardship, and the willingness to grow.</p>
+      <ul class="vals"><li>Authentic artistry</li><li>Purpose-driven creativity</li><li>Strong industry strategy</li><li>Long-term growth and development</li><li>Integrity in relationships and business</li><li>Every genre, every artist</li></ul>
+      <p class="pull">At HGMG, talent matters, but so do character, responsibility, and the willingness to grow.</p>
     </div>
   </div>
 </section>
@@ -256,9 +274,9 @@ nav a:hover{color:var(--gold)}
       <div class="rule"></div>
     </div>
     <div>
-      <p>Hamilton Global Music Group was birthed from a desire to merge <strong>industry strategy</strong>, <strong>creative development</strong>, and <strong>purpose-driven leadership</strong>. As the company grew, it became clear that artists needed more than talent management. They needed structure, guidance, mentorship, and support that touches every part of their journey.</p>
+      <p>Hamilton Global Music Group was founded to bring together <strong>industry strategy</strong>, <strong>creative development</strong>, and <strong>purpose-driven leadership</strong>. As the company grew, it became clear that artists needed more than talent management. They needed structure, guidance, mentorship, and support that touches every part of their journey.</p>
       <p>HGMG is built on decades of leadership experience, musical passion, academic expertise, and a deep commitment to helping artists grow both professionally and personally. Rooted in Nashville, Tennessee, we guide artists across every genre with excellence and integrity.</p>
-      <p>This combination of business mastery, organizational strength, creative passion, and a heart for people forms the foundation of everything we do.</p>
+      <p>This combination of business mastery, organizational strength, creative passion, and genuine care for people forms the foundation of everything we do.</p>
     </div>
   </div>
 </section>
@@ -326,7 +344,7 @@ nav a:hover{color:var(--gold)}
         <div class="bar"></div>
         <h3>Dr. Karen Hamilton</h3>
         <p class="role">Co-Founder &amp; COO</p>
-        <p>An executive leader, professor, and strategist, Dr. Hamilton has served as a Vice President of Academic Affairs, Campus President, Dean, and doctoral chair. Her life's work is helping people discover their identity, strengthen their voice, and walk boldly in their gifts, and that heart shapes the culture of HGMG.</p>
+        <p>An executive leader, professor, and strategist, Dr. Hamilton has served as a Vice President of Academic Affairs, Campus President, Dean, and doctoral chair. Her life's work is helping people discover their identity, strengthen their voice, and step boldly into their talents, and that same care shapes the culture of HGMG.</p>
       </article>
     </div>
   </div>
@@ -402,7 +420,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#c
       <h2>Join our <em>talent pool</em></h2>
       <div class="rule"></div>
       <p>Hamilton Global Music Group is always looking for passionate, dedicated artists who are ready to grow, not just musically, but holistically. We are looking for:</p>
-      <ul class="check"><li>Artists with vision</li><li>Artists who understand discipline</li><li>Artists who are hungry to learn</li><li>Artists who value mentorship and growth</li><li>Artists who want to walk in purpose, not just popularity</li></ul>
+      <ul class="check"><li>Artists with vision</li><li>Artists who understand discipline</li><li>Artists who are hungry to learn</li><li>Artists who value mentorship and growth</li><li>Artists who want to build something lasting, not just chase popularity</li></ul>
       <p>Every submission is reviewed with care, and those who align with our mission will be contacted for the next phase of development.</p>
     </div>
     <form id="tform" class="frame lead-form" data-kind="Talent Pool Submission" novalidate>
