@@ -21,7 +21,7 @@
       a: 'You can request a discovery call through our ' + go('contact', 'contact form') + '. Choose "Request a discovery call" and share your best times.' },
     { k: ['where', 'located', 'location', 'nashville', 'office', 'city', 'remote', 'outside'],
       a: 'We are based in ' + esc(cfg.location || 'Nashville, Tennessee') + ' and work with artists from everywhere, across every genre.' },
-    { k: ['genre', 'gospel', 'hip hop', 'rap', 'r&b', 'country', 'pop', 'christian', 'style'],
+    { k: ['genre', 'gospel', 'r&b', 'country', 'house', 'pop', 'style'],
       a: 'We guide artists across every genre. What matters most is vision, discipline, and a desire to grow.' },
     { k: ['who', 'founder', 'owner', 'ceo', 'von', 'karen', 'team', 'leader'],
       a: 'Hamilton Global Music Group was founded by Dr. Von Hamilton II (Founder & CEO) with Dr. Karen Hamilton (Co-Founder & COO). ' + go('team', 'Meet the team') + '.' },
