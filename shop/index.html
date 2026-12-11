@@ -67,7 +67,7 @@ form button{font:400 12.5px "Jost",sans-serif;letter-spacing:.16em;text-transfor
     const v = e.value.trim();
     if (!/^\S+@\S+\.\S+$/.test(v)) { d.textContent = 'Please enter a valid email address.'; e.focus(); return; }
     d.textContent = 'Saving...';
-    (window.HGMG_saveLead ? window.HGMG_saveLead('Shop Waitlist', '', v, '', { Interest: 'HGMG merchandise' }) : Promise.reject())
+    (window.HGMG_isBot && window.HGMG_isBot(f) ? Promise.resolve(true) : window.HGMG_saveLead ? window.HGMG_saveLead('Shop Waitlist', '', v, '', { Interest: 'HGMG merchandise' }) : Promise.reject())
       .then(() => { f.reset(); d.textContent = 'You are on the list. We will email you when the shop opens.'; },
             () => { d.textContent = 'Thank you! The list is not connected yet. Email ' + ((window.SITE_CONFIG || {}).contactEmail || 'us') + ' to be added.'; });
   });
