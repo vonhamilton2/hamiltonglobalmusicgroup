@@ -68,3 +68,16 @@ Google Calendar (Von's) > Create > Appointment schedule, 30-minute "Discovery ca
 ## Test before announcing
 
 Submit each form once with your own email: the lead should appear in `/portal/` and an alert should arrive in Gmail. Ask the chat helper something it can't answer and leave your email: that becomes a "Chat Question" lead.
+
+## Client portal and back office (agreements, signatures, files)
+1. In Supabase > SQL Editor, run `supabase/migrations/0002_clients.sql` (after 0001). It creates clients, signatures and a private file bucket named `client-files`.
+2. In Supabase > Authentication > URL Configuration, add these to Redirect URLs:
+   `https://hamiltonglobalmusicgroup.com/client/` and `https://hamiltonglobalmusicgroup.com/portal/`
+3. Back office: https://hamiltonglobalmusicgroup.com/portal/ (Leads, Clients, Documents). Only emails in the `admins` table can sign in.
+4. To onboard an artist: Back office > Clients > Add a client (or "Make client" on a lead), choose the agreements they must sign, then send them https://hamiltonglobalmusicgroup.com/client/
+5. Artists sign in with their email, read and e-sign agreements (typed name, date and time are recorded), upload files, see status and next steps, and fill in their profile.
+6. Agreement templates live in `agreements/`. Edit the text in `tools/build_docs.py`, then run `python3 tools/build_docs.py`. When terms change, raise `VERSION` so signatures show which version was signed.
+7. **Have an entertainment attorney review every agreement before first use.**
+
+## Price ranges after an inquiry
+Edit `priceRanges` in `site-config.js`. A range is shown only on the thank-you message after someone sends the contact form for that service, never on the website itself.
