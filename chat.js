@@ -24,7 +24,7 @@
     { k: ['genre', 'gospel', 'hip hop', 'rap', 'r&b', 'country', 'pop', 'christian', 'style'],
       a: 'We guide artists across every genre. What matters most is vision, discipline, and a desire to grow.' },
     { k: ['who', 'founder', 'owner', 'ceo', 'von', 'karen', 'team', 'leader'],
-      a: 'Hamilton Global Music Group was founded by Von Hamilton II (Founder & CEO) with Dr. Karen Hamilton (Co-Founder & COO). ' + go('team', 'Meet the team') + '.' },
+      a: 'Hamilton Global Music Group was founded by Dr. Von Hamilton II (Founder & CEO) with Dr. Karen Hamilton (Co-Founder & COO). ' + go('team', 'Meet the team') + '.' },
     { k: ['hour', 'open', 'when', 'time'],
       a: 'Our hours are ' + esc(cfg.hours || 'Monday to Friday, 9:00 AM to 5:00 PM') + ' (Central).' },
     { k: ['contact', 'email', 'phone', 'reach', 'instagram', 'social'],
