@@ -17,7 +17,7 @@
     a.download = name; a.click();
   };
 
-  let tx = [], inv = [], ord = [], loaded = false;
+  let tx = [], inv = [], ord = [], views = [], loaded = false;
   const sb = () => window.HGMG_SB;
   const people = () => (window.HGMG_AGENT_DATA ? window.HGMG_AGENT_DATA() : { leads: [], clients: [] });
   const clientName = (id) => { const c = people().clients.find((x) => x.id === id); return c ? (c.artist_name || c.full_name) : ''; };
@@ -35,7 +35,11 @@
       ['dash', 'books', 'invs', 'ords', 'reps'].forEach((v) => { const el = $(v + '-out'); if (el) el.innerHTML = '<p class="empty">' + esc(m) + '</p>'; });
       return false;
     }
-    tx = a.data || []; inv = b.data || []; ord = c.data || []; loaded = true; return true;
+    tx = a.data || []; inv = b.data || []; ord = c.data || []; loaded = true;
+    const since = new Date(Date.now() - 30 * 864e5).toISOString();
+    const v = await sb().from('page_views').select('created_at,path,ref,device').gte('created_at', since).order('created_at', { ascending: false }).limit(20000);
+    views = v.error ? [] : (v.data || []);
+    return true;
   }
 
   // ---------- numbers
@@ -59,7 +63,7 @@
       ['Revenue, ' + Y, money(incY)], ['Net profit, ' + Y, money(incY - expY)],
       ['Unpaid invoices', money(due) + ' · ' + open.length], ['Overdue', String(inv.filter(isOverdue).length)],
       ['Open orders', String(ord.filter((o) => ['new', 'in progress'].includes(o.status)).length)],
-      ['New leads, 30 days', String(recentLeads)], ['Active clients', String(clients.filter((c) => !/closed|inactive/i.test(c.status || '')).length)],
+      ['Website visits, 30 days', String(views.length)], ['New leads, 30 days', String(recentLeads)], ['Active clients', String(clients.filter((c) => !/closed|inactive/i.test(c.status || '')).length)],
     ];
     // 12-month chart
     const months = []; for (let k = 11; k >= 0; k--) { const d = new Date(Y, M - k, 1); months.push([d.getFullYear(), d.getMonth()]); }
@@ -85,15 +89,35 @@
       '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Monthly income and expenses"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5ecd6"/><stop offset="1" stop-color="#a18e6f"/></linearGradient></defs>' +
       '<line x1="0" x2="' + W + '" y1="' + (H - 24) + '" y2="' + (H - 24) + '" stroke="#2d2820"/>' + bars + '</svg></div>' +
       '<div class="g2"><div class="panel"><h2 class="h2">Top income, ' + Y + '</h2>' + list(topInc) + '</div><div class="panel"><h2 class="h2">Top expenses, ' + Y + '</h2>' + list(topExp) + '</div></div>' +
+      trafficPanel() +
       '<div class="panel"><h2 class="h2">Recent activity</h2>' + txTable(tx.slice(0, 8), false) + '</div>';
+  }
+
+
+  // ---------- Website traffic (last 30 days)
+  const PAGE_NAMES = { '/': 'Home', '/index.html': 'Home', '/about.html': 'About', '/team.html': 'Team', '/services.html': 'Services', '/talent.html': 'Talent Pool', '/contact.html': 'Contact', '/blog.html': 'Blog', '/shop/': 'Shop', '/client/': 'Client portal' };
+  const pageName = (p) => PAGE_NAMES[p] || (p.startsWith('/blog-') ? 'Blog: ' + p.slice(6).replace(/\.html$/, '').replace(/-/g, ' ') : p);
+  function trafficPanel() {
+    if (!views.length) return '<div class="panel"><h2 class="h2">Website visitors</h2><p class="msg">Visits start counting once the site is live on its secure address. No cookies and no personal details are collected.</p></div>';
+    const days = []; for (let k = 29; k >= 0; k--) days.push(new Date(Date.now() - k * 864e5).toISOString().slice(0, 10));
+    const per = days.map((d) => views.filter((v) => v.created_at.slice(0, 10) === d).length), max = Math.max(1, ...per);
+    const W = 720, H = 120, bw = W / 30;
+    const bars = per.map((n, i) => '<g><title>' + days[i] + ': ' + n + ' visits</title><rect x="' + (i * bw + 2) + '" y="' + (H - 18 - (n / max) * (H - 30)) + '" width="' + (bw - 4) + '" height="' + ((n / max) * (H - 30)) + '" fill="url(#gg)" rx="2"/></g>').join('');
+    const count = (key) => Object.entries(views.reduce((a, v) => { const k = key(v); if (k) a[k] = (a[k] || 0) + 1; return a; }, {})).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    const list = (rows) => rows.length ? '<ul class="plain">' + rows.map(([k, v]) => '<li class="lr"><span>' + esc(k) + '</span><b>' + v + '</b></li>').join('') + '</ul>' : '<p class="msg">None yet.</p>';
+    const mob = views.filter((v) => v.device === 'mobile').length;
+    return '<div class="panel"><div class="row" style="justify-content:space-between"><h2 class="h2">Website visitors, last 30 days</h2><span class="legend">' + Math.round(mob / views.length * 100) + '% on phones</span></div>' +
+      '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Daily website visits"><line x1="0" x2="' + W + '" y1="' + (H - 18) + '" y2="' + (H - 18) + '" stroke="#2d2820"/>' + bars +
+      '<text x="0" y="' + (H - 2) + '">' + days[0].slice(5) + '</text><text x="' + W + '" y="' + (H - 2) + '" text-anchor="end">Today</text></svg>' +
+      '<div class="g2" style="margin-top:14px"><div><h3 class="h3">Most visited pages</h3>' + list(count((v) => pageName(v.path))) + '</div><div><h3 class="h3">Where visitors came from</h3>' + list(count((v) => v.ref || 'Direct or bookmark')) + '</div></div></div>';
   }
 
   // ---------- Bookkeeping
   function txTable(rows, actions) {
     if (!rows.length) return '<p class="msg">No entries yet.</p>';
-    return '<div class="tscroll"><table class="t"><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Description</th><th>Client</th><th>Method</th><th class="n">Amount</th>' + (actions ? '<th></th>' : '') + '</tr></thead><tbody>' +
+    return '<div class="tscroll"><table class="t"><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Description</th><th>Client</th><th>Method</th><th class="n">Amount</th>' + (actions ? '<th>Receipt</th><th></th>' : '') + '</tr></thead><tbody>' +
       rows.map((r) => '<tr><td>' + nice(r.tx_date) + '</td><td><span class="tag ' + r.type + '">' + r.type + '</span></td><td>' + esc(r.category) + '</td><td>' + esc(r.description) + '</td><td>' + esc(clientName(r.client_id)) + '</td><td>' + esc(r.method) + '</td><td class="n ' + r.type + '">' + (r.type === 'expense' ? '−' : '') + money(r.amount) + '</td>' +
-        (actions ? '<td><button type="button" class="sm del" data-id="' + esc(r.id) + '">Delete</button></td>' : '') + '</tr>').join('') + '</tbody></table></div>';
+        (actions ? '<td>' + (r.receipt_path ? '<button type="button" class="sm rcpt" data-path="' + esc(r.receipt_path) + '">View</button>' : '') + '</td><td><button type="button" class="sm del" data-id="' + esc(r.id) + '">Delete</button></td>' : '') + '</tr>').join('') + '</tbody></table></div>';
   }
   function bookRows() {
     const t = $('bt').value, c = $('bc').value, y = $('by').value, q = $('bq').value.toLowerCase();
@@ -137,25 +161,7 @@
           '<button type="button" class="sm iview">View or print</button>' + (i.status === 'draft' ? '<button type="button" class="sm isent">Mark sent</button>' : '') + (['draft', 'sent'].includes(i.status) ? '<button type="button" class="sm ipaid">Mark paid</button><button type="button" class="sm ivoid">Void</button>' : '') + '</td></tr>').join('') + '</tbody></table></div>'
         : '<p class="msg">No invoices here yet.</p>');
   }
-  function printInvoice(i) {
-    const items = i.items || [], sub = items.reduce((s, x) => s + x.qty * x.rate, 0), tax = sub * Number(i.tax_rate || 0) / 100;
-    const base = location.href.replace(/portal\/.*$/, '');
-    const w = window.open('', '_blank'); if (!w) return;
-    w.document.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Invoice ' + esc(i.number) + '</title><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"><style>' +
-      'body{margin:0;font:300 14.5px/1.55 Jost,sans-serif;color:#1d1a16}.hd{background:#0c0b0a;color:#f1ece2;padding:28px 44px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #c2b397}.hd img{height:64px}.hd h1{font:italic 500 38px "Cormorant Garamond",serif;margin:0;color:#e5d7b8}' +
-      '.wrap{padding:32px 44px}.meta{display:flex;justify-content:space-between;gap:24px;margin-bottom:26px}.k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8a7a5e}table{width:100%;border-collapse:collapse}th{text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8a7a5e;border-bottom:1px solid #c2b397;padding:8px 6px}td{padding:10px 6px;border-bottom:1px solid #eee5d4}.n{text-align:right}' +
-      '.tot{margin-left:auto;width:280px;margin-top:16px}.tot div{display:flex;justify-content:space-between;padding:4px 0}.tot .g{border-top:2px solid #c2b397;font-weight:500;font-size:17px;padding-top:8px}.sig{margin-top:40px;font:46px "Great Vibes",cursive;color:#8a7344}.sig small{display:block;font:300 12px Jost,sans-serif;color:#6b604e;letter-spacing:.06em}.sig .ii{font:600 .5em "Cormorant Garamond",serif}' +
-      '.ft{margin-top:30px;font-size:12px;color:#6b604e;border-top:1px solid #eee5d4;padding-top:12px}.pb{position:fixed;top:12px;right:12px}@media print{.pb{display:none}.hd{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body>' +
-      '<button class="pb" onclick="print()">Print or save PDF</button><div class="hd"><img src="' + base + 'img/logo.png" alt="Hamilton Global Music Group"><h1>Invoice</h1></div><div class="wrap">' +
-      '<div class="meta"><div><div class="k">Bill to</div><b>' + esc(i.bill_to) + '</b><br>' + esc(i.bill_email || '') + '</div><div><div class="k">From</div><b>Hamilton Global Music Group</b><br>Nashville, Tennessee<br>hamiltonglobalmusicgroup.com</div>' +
-      '<div><div class="k">Invoice</div><b>' + esc(i.number) + '</b><br>Issued ' + nice(i.issue_date) + (i.due_date ? '<br>Due ' + nice(i.due_date) : '') + '<br>Status: ' + esc(i.status) + '</div></div>' +
-      '<table><thead><tr><th>Description</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr></thead><tbody>' + items.map((x) => '<tr><td>' + esc(x.desc) + '</td><td class="n">' + x.qty + '</td><td class="n">' + money(x.rate) + '</td><td class="n">' + money(x.qty * x.rate) + '</td></tr>').join('') + '</tbody></table>' +
-      '<div class="tot"><div><span>Subtotal</span><span>' + money(sub) + '</span></div>' + (Number(i.tax_rate) ? '<div><span>Tax (' + Number(i.tax_rate) + '%)</span><span>' + money(tax) + '</span></div>' : '') + '<div class="g"><span>Total due</span><span>' + money(i.total) + '</span></div></div>' +
-      (i.notes ? '<p style="margin-top:22px;white-space:pre-wrap">' + esc(i.notes) + '</p>' : '') +
-      '<div class="sig">Dr. Von Hamilton <span class="ii">II</span><small>Founder &amp; CEO, Hamilton Global Music Group</small></div>' +
-      '<div class="ft">Thank you for your business. Hamilton Global Music Group™ and the HGMG logo are trademarks of Dr. Von Hamilton II. © ' + new Date().getFullYear() + ' Dr. Von Hamilton II.</div></div></body></html>');
-    w.document.close();
-  }
+  function printInvoice(i) { window.open('../invoice/?id=' + encodeURIComponent(i.id), '_blank', 'noopener'); }
 
   // ---------- Orders
   function drawOrders() {
@@ -213,18 +219,35 @@
     $('txf').onsubmit = async (e) => {
       e.preventDefault();
       const row = { tx_date: $('fdate').value, type: $('ftype').value, category: $('fcat').value, description: $('fdesc').value || null, amount: Number($('famt').value), method: $('fmethod').value, client_id: $('fclient').value || null, notes: $('fnotes').value || null };
+      const file = $('freceipt').files[0];
+      if (file) {
+        if (file.size > 10 * 1048576) { $('fmsg').textContent = 'Receipt is over 10 MB. Please use a smaller photo or PDF.'; return; }
+        $('fmsg').textContent = 'Uploading receipt...';
+        const path = row.tx_date.slice(0, 4) + '/' + crypto.randomUUID() + '-' + file.name.replace(/[^\w.\-]+/g, '_').slice(-60);
+        const up = await sb().storage.from('receipts').upload(path, file);
+        if (up.error) { $('fmsg').textContent = 'Receipt not uploaded: ' + up.error.message; return; }
+        row.receipt_path = path;
+      }
       const { error } = await sb().from('transactions').insert(row);
       $('fmsg').textContent = error ? 'Not saved: ' + error.message : 'Saved.';
-      if (!error) { $('fdesc').value = ''; $('famt').value = ''; $('fnotes').value = ''; refresh('books'); }
+      if (!error) { $('fdesc').value = ''; $('famt').value = ''; $('fnotes').value = ''; $('freceipt').value = ''; refresh('books'); }
     };
     ['bt', 'bc', 'by', 'bq'].forEach((id) => $(id).addEventListener('input', drawBooks));
     $('books-out').addEventListener('click', async (e) => {
+      const rc = e.target.closest('.rcpt');
+      if (rc) {
+        const w = window.open('', '_blank');
+        const { data, error } = await sb().storage.from('receipts').createSignedUrl(rc.dataset.path, 300);
+        if (error || !data) { if (w) w.close(); return; }
+        if (w) w.location = data.signedUrl; else location.href = data.signedUrl;
+        return;
+      }
       const b = e.target.closest('.del'); if (!b) return;
       if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to delete'; return; }
       const { error } = await sb().from('transactions').delete().eq('id', b.dataset.id);
       if (!error) refresh('books');
     });
-    $('bcsv').onclick = () => csv('hgmg-bookkeeping.csv', [['Date', 'Type', 'Category', 'Description', 'Client', 'Method', 'Amount', 'Notes'], ...bookRows().map((r) => [r.tx_date, r.type, r.category, r.description, clientName(r.client_id), r.method, (r.type === 'expense' ? -1 : 1) * r.amount, r.notes])]);
+    $('bcsv').onclick = () => csv('hgmg-bookkeeping.csv', [['Date', 'Type', 'Category', 'Description', 'Client', 'Method', 'Amount', 'Notes', 'Receipt on file'], ...bookRows().map((r) => [r.tx_date, r.type, r.category, r.description, clientName(r.client_id), r.method, (r.type === 'expense' ? -1 : 1) * r.amount, r.notes, r.receipt_path ? 'Yes' : 'No'])]);
 
     // invoices
     $('iadd').onclick = () => { $('ilines').insertAdjacentHTML('beforeend', itemRow()); };
@@ -234,7 +257,7 @@
     $('invf').onsubmit = async (e) => {
       e.preventDefault();
       const items = readItems(); if (!items.length) { $('imsg').textContent = 'Add at least one line.'; return; }
-      const row = { number: $('inum').value.trim(), client_id: $('iclient').value || null, bill_to: $('ibill').value.trim(), bill_email: $('iemail').value.trim() || null, issue_date: $('idate').value, due_date: $('idue').value || null, items, tax_rate: Number($('itax').value) || 0, total: invTotal(items, $('itax').value), notes: $('inotes').value || null, status: 'draft' };
+      const row = { number: $('inum').value.trim(), client_id: $('iclient').value || null, bill_to: $('ibill').value.trim(), bill_email: $('iemail').value.trim() || null, issue_date: $('idate').value, due_date: $('idue').value || null, items, tax_rate: Number($('itax').value) || 0, total: invTotal(items, $('itax').value), notes: $('inotes').value || null, status: 'draft', pay_link: /^https:\/\//i.test($('ipay').value.trim()) ? $('ipay').value.trim() : null };
       const { data, error } = await sb().from('invoices').insert(row).select().single();
       $('imsg').textContent = error ? 'Not saved: ' + error.message : 'Invoice ' + row.number + ' saved as a draft.';
       if (!error) { await refresh('invoices'); resetInvoice(); printInvoice(data); }

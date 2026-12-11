@@ -65,6 +65,7 @@ ul.plain li{padding:8px 10px;border:1px solid var(--line);font-size:14.5px;displ
 .agent[aria-pressed=true]{border-color:var(--gold)}
 textarea{width:100%;font:inherit;padding:10px;background:#141210;color:inherit;border:1px solid var(--line)}
 @media(max-width:860px){.agrid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.agrid{grid-template-columns:1fr}}
+.h3{font:400 12px Jost,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:0 0 8px}
 .h2{font:italic 500 24px "Cormorant Garamond",serif;margin:0 0 12px;color:#f5ecd6}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.g3 label{display:grid;gap:5px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}.g3 .span2{grid-column:span 2}
 .kpis .stat{flex:1 1 170px}.kpis .stat b{font-size:24px}
@@ -139,6 +140,7 @@ button.sm{min-height:34px;padding:0 10px;font-size:12px}.acts{display:flex;flex-
       <div class="row" style="margin-top:8px"><button type="button" id="iadd" class="sm">Add line</button>
         <label class="inl">Tax %<input id="itax" type="number" min="0" step="0.01" value="0" style="width:90px"></label>
         <span class="itot">Total <b id="itotal">$0.00</b></span></div>
+      <label style="margin-top:12px">Online payment link (optional)<input id="ipay" type="url" placeholder="https://… from Stripe, Square or PayPal"></label>
       <label style="margin-top:12px">Notes or payment instructions<textarea id="inotes" placeholder="e.g. Payment due within 14 days. Pay by bank transfer or Zelle."></textarea></label>
       <div class="row" style="margin-top:14px"><button class="p" type="submit">Save and open invoice</button><span class="msg" id="imsg"></span></div>
     </form>
@@ -160,7 +162,8 @@ button.sm{min-height:34px;padding:0 10px;font-size:12px}.acts{display:flex;flex-
         <label>Method<select id="fmethod"></select></label>
         <label>Client (optional)<select id="fclient"></select></label>
         <label class="span2">Description<input id="fdesc" placeholder="e.g. Studio rental, March single"></label>
-        <label>Notes<input id="fnotes" placeholder="Receipt location, reference"></label>
+        <label>Notes<input id="fnotes" placeholder="Reference or note"></label>
+        <label class="span2">Receipt photo or PDF (optional)<input id="freceipt" type="file" accept="image/*,.pdf" capture="environment"></label>
       </div>
       <div class="row" style="margin-top:14px"><button class="p" type="submit">Save entry</button><span class="msg" id="fmsg"></span></div>
     </form>
@@ -184,7 +187,7 @@ button.sm{min-height:34px;padding:0 10px;font-size:12px}.acts{display:flex;flex-
   <div class="bar">
     <input id="q" placeholder="Search name, email or details" aria-label="Search">
     <select id="fk" aria-label="Type"><option value="">All types</option></select>
-    <select id="fs" aria-label="Status"><option value="">All statuses</option><option>new</option><option>reviewing</option><option>contacted</option><option>signed</option><option>closed</option></select>
+    <select id="fs" aria-label="Status"><option value="">All statuses</option><option>new</option><option>reviewing</option><option>contacted</option><option>signed</option><option>closed</option><option>unsubscribed</option></select>
     <button id="csv" type="button">Download CSV</button>
   </div>
   <div id="list"></div>
@@ -277,7 +280,7 @@ button.sm{min-height:34px;padding:0 10px;font-size:12px}.acts{display:flex;flex-
           '<dt>Email</dt><dd><a href="mailto:' + esc(l.email) + '">' + esc(l.email) + '</a></dd>' +
           (l.phone ? '<dt>Phone</dt><dd><a href="tel:' + esc(l.phone) + '">' + esc(l.phone) + '</a></dd>' : '') + d + '</dl>' +
           '<textarea placeholder="Private notes" aria-label="Private notes">' + esc(l.notes || '') + '</textarea>' +
-          '<div class="row"><select aria-label="Status">' + ['new', 'reviewing', 'contacted', 'signed', 'closed'].map((o) => '<option' + (o === l.status ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>' +
+          '<div class="row"><select aria-label="Status">' + ['new', 'reviewing', 'contacted', 'signed', 'closed', 'unsubscribed'].map((o) => '<option' + (o === l.status ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>' +
           '<button class="p save" type="button">Save</button><button class="mk" type="button">Make client</button><span class="msg"></span></div></div></details>';
       }).join('') : '<p class="empty">No leads match.</p>';
     }
