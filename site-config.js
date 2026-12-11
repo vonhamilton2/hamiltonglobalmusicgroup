@@ -11,8 +11,8 @@ window.SITE_CONFIG = {
   // Leads Portal (Supabase). Paste from Supabase > Project Settings > API.
   // These two values are PUBLIC by design: the website can only ADD leads, never read them.
   // Never paste a secret or service-role key here.
-  supabaseUrl: '',
-  supabaseAnonKey: '',
+  supabaseUrl: 'https://kemnfzkngmwnlxwseyhq.supabase.co',
+  supabaseAnonKey: 'sb_publishable_U0s1OnDoa0cZXfBrg-NN9A_mEuFMbcj',
 
   // Google Calendar appointment page for discovery calls.
   // bookingUrl: the booking page link (opens in a new tab).
