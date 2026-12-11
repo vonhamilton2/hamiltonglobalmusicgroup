@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HGMG Leads Portal</title>
+<title>HGMG Back Office</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/png" href="../img/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
+[hidden]{display:none!important}
 :root{color-scheme:dark;--bg:#0c0b0a;--panel:#141210;--ink:#f1ece2;--soft:#b3a994;--gold:#c2b397;--line:#2d2820;--goldg:linear-gradient(100deg,#f5ecd6,#c2b397 35%,#a18e6f 58%,#d2c4b1)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 15.5px/1.55 "Jost",system-ui,sans-serif}
@@ -42,11 +43,26 @@ dd a{color:#e9dcc0}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 textarea{width:100%;min-height:70px}
 .empty{padding:40px;text-align:center;color:var(--soft);border:1px dashed var(--line)}
+.vtabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.vtabs button{border:0;border-bottom:2px solid transparent;min-height:44px;color:var(--soft)}
+.vtabs button[aria-pressed=true]{color:#f5ecd6;border-color:var(--gold)}
+.panel{border:1px solid var(--line);background:var(--panel);padding:18px;margin-bottom:16px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g2 label,.panel label{display:grid;gap:5px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.chk{display:flex!important;gap:8px;align-items:center;text-transform:none!important;letter-spacing:0!important;font-size:14.5px!important;color:var(--ink)!important}
+.chk input{width:18px;height:18px}
+.doclist a{display:flex;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--line);margin-bottom:8px;text-decoration:none;color:var(--ink);background:var(--panel)}
+.doclist a small{color:var(--soft)}
+.ok{color:#9cc59a}.warn{color:#e0b27a}
+ul.plain{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+ul.plain a{color:#e9dcc0}
+ul.plain li{padding:8px 10px;border:1px solid var(--line);font-size:14.5px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+@media(max-width:620px){.g2{grid-template-columns:1fr}}
 @media(max-width:620px){.lead summary{grid-template-columns:1fr}dl{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><img src="../img/logo.png" alt="Hamilton Global Music Group"><h1>Leads Portal</h1><button id="out" hidden>Sign out</button></header>
+<header><img src="../img/logo.png" alt="Hamilton Global Music Group"><h1>Back Office</h1><button id="out" hidden>Sign out</button></header>
 
 <form id="login" hidden>
   <h1>Sign in</h1>
@@ -57,6 +73,8 @@ textarea{width:100%;min-height:70px}
 </form>
 
 <main class="wrap" id="app" hidden>
+  <nav class="vtabs" aria-label="Back office sections"><button type="button" data-v="leads" aria-pressed="true">Leads</button><button type="button" data-v="clients" aria-pressed="false">Clients</button><button type="button" data-v="documents" aria-pressed="false">Documents</button></nav>
+  <section data-view="leads">
   <div class="stats" id="stats"></div>
   <div class="bar">
     <input id="q" placeholder="Search name, email or details" aria-label="Search">
@@ -65,6 +83,31 @@ textarea{width:100%;min-height:70px}
     <button id="csv" type="button">Download CSV</button>
   </div>
   <div id="list"></div>
+  </section>
+
+  <section data-view="clients" hidden>
+    <form class="panel" id="addc">
+      <h1 style="font-size:26px;margin-bottom:12px">Add a client</h1>
+      <div class="g2">
+        <label>Full legal name *<input name="full_name" required></label>
+        <label>Email (they sign in with this) *<input name="email" type="email" required></label>
+        <label>Artist name<input name="artist_name"></label>
+        <label>Phone<input name="phone" type="tel"></label>
+      </div>
+      <p class="msg" style="margin:14px 0 6px">Documents they must sign</p>
+      <div class="row" id="reqdocs"></div>
+      <label class="chk" style="margin-top:10px"><input type="checkbox" name="is_minor"> Artist is under 18 (adds the Parent or Guardian Consent and a guardian signature)</label>
+      <div class="row" style="margin-top:14px"><button class="p" type="submit">Add client</button><span class="msg" id="addmsg"></span></div>
+      <p class="msg" style="margin-top:8px">Then send them the portal link: <b id="plink"></b>. They sign in with their email, no password.</p>
+    </form>
+    <div class="stats" id="cstats"></div>
+    <div id="clist"></div>
+  </section>
+
+  <section data-view="documents" hidden>
+    <div class="panel"><p class="msg">Templates open in a new tab. Use "Print or save PDF" on each page for a paper copy. Have an entertainment attorney review each agreement before first use.</p></div>
+    <div class="doclist" id="dlist"></div>
+  </section>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -112,10 +155,11 @@ textarea{width:100%;min-height:70px}
           (l.phone ? '<dt>Phone</dt><dd><a href="tel:' + esc(l.phone) + '">' + esc(l.phone) + '</a></dd>' : '') + d + '</dl>' +
           '<textarea placeholder="Private notes" aria-label="Private notes">' + esc(l.notes || '') + '</textarea>' +
           '<div class="row"><select aria-label="Status">' + ['new', 'reviewing', 'contacted', 'signed', 'closed'].map((o) => '<option' + (o === l.status ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>' +
-          '<button class="p save" type="button">Save</button><span class="msg"></span></div></div></details>';
+          '<button class="p save" type="button">Save</button><button class="mk" type="button">Make client</button><span class="msg"></span></div></div></details>';
       }).join('') : '<p class="empty">No leads match.</p>';
     }
     $('list').addEventListener('click', async (e) => {
+      const mk = e.target.closest('.mk'); if (mk) { window.HGMG_toClient(leads.find((l) => l.id === mk.closest('.lead').dataset.id)); return; }
       const b = e.target.closest('.save'); if (!b) return;
       const box = b.closest('.lead'), id = box.dataset.id, m = box.querySelector('.msg');
       const upd = { status: box.querySelector('select').value, notes: box.querySelector('textarea').value || null };
@@ -132,6 +176,76 @@ textarea{width:100%;min-height:70px}
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
       a.download = 'hgmg-leads.csv'; a.click();
     };
+    // ---------- views
+    document.querySelector('.vtabs').addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      document.querySelectorAll('.vtabs button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+      document.querySelectorAll('[data-view]').forEach((v) => v.hidden = v.dataset.view !== b.dataset.v);
+      if (b.dataset.v === 'clients') loadClients();
+    });
+    $('plink').textContent = location.origin + location.pathname.replace(/portal\/?(index\.html)?$/, 'client/');
+    let docs = [], clients = [], sigs = [];
+    fetch('../agreements/documents.json').then((r) => r.json()).then((d) => {
+      docs = d;
+      $('reqdocs').innerHTML = d.filter((x) => x.sign && x.key !== 'guardian-consent').map((x) => '<label class="chk"><input type="checkbox" value="' + esc(x.key) + '"' + (['management', 'media-release'].includes(x.key) ? ' checked' : '') + '> ' + esc(x.title) + '</label>').join('');
+      const legal = [['Privacy Policy', 'legal/privacy.html'], ['Data and Cookie Policy', 'legal/data-cookies.html'], ['Terms of Use', 'legal/terms.html'], ['Disclaimer', 'legal/disclaimer.html']];
+      $('dlist').innerHTML = d.map((x) => '<a href="../' + esc(x.file) + '" target="_blank" rel="noopener"><span>' + esc(x.title) + '</span><small>' + (x.sign ? 'Signed in the client portal' : 'Reference or form') + ' · v' + esc(x.version) + '</small></a>').join('') +
+        legal.map(([t, f]) => '<a href="../' + f + '" target="_blank" rel="noopener"><span>' + t + '</span><small>Website legal page</small></a>').join('');
+    }).catch(() => {});
+    async function loadClients() {
+      const [c, s] = await Promise.all([sb.from('clients').select('*').order('created_at', { ascending: false }), sb.from('signatures').select('*').order('signed_at', { ascending: false })]);
+      if (c.error) { $('clist').innerHTML = '<p class="empty">Could not load clients: ' + esc(c.error.message) + '. Run supabase/migrations/0002_clients.sql first.</p>'; return; }
+      clients = c.data || []; sigs = s.data || [];
+      const needs = (cl) => [...(cl.required_docs || []), ...(cl.is_minor ? ['guardian-consent'] : [])];
+      const open = (cl) => needs(cl).filter((k) => !sigs.some((x) => x.client_id === cl.id && x.doc_key === k)).length;
+      $('cstats').innerHTML = [['Clients', clients.length], ['Waiting on signatures', clients.filter((cl) => open(cl)).length], ['Fully signed', clients.filter((cl) => !open(cl)).length]]
+        .map(([t, n]) => '<div class="stat"><b>' + n + '</b><span>' + t + '</span></div>').join('');
+      $('clist').innerHTML = clients.length ? clients.map((cl) => {
+        const mine = sigs.filter((x) => x.client_id === cl.id);
+        const docRows = needs(cl).map((k) => { const d = docs.find((x) => x.key === k) || { title: k }; const got = mine.filter((x) => x.doc_key === k);
+          return '<li><span>' + esc(d.title) + '</span><span class="' + (got.length ? 'ok' : 'warn') + '">' + (got.length ? got.map((g) => 'Signed by ' + esc(g.typed_name) + (g.signer_role !== 'Artist' ? ' (' + esc(g.signer_role.toLowerCase()) + ')' : '') + ', ' + fmt(g.signed_at) + ', v' + esc(g.doc_version)).join('; ') : 'Not signed yet') + '</span></li>'; }).join('');
+        const prof = Object.entries(cl.profile || {}).filter(([, v]) => v).map(([a, b]) => '<dt>' + esc(a.replace(/_/g, ' ')) + '</dt><dd>' + esc(b) + '</dd>').join('');
+        return '<details class="lead" data-cid="' + esc(cl.id) + '"><summary><span class="kind">' + (open(cl) ? 'Needs signature' : 'Signed') + '</span><span class="who"><b>' + esc(cl.artist_name || cl.full_name) + '</b><span class="st">' + esc(cl.status) + '</span><small>' + esc(cl.full_name) + ' · ' + esc(cl.email) + (cl.is_minor ? ' · under 18' : '') + '</small></span><span class="when">' + fmt(cl.created_at) + '</span></summary><div class="body">' +
+          '<div class="g2"><label>Status (client sees this)<input data-f="status" value="' + esc(cl.status) + '"></label><label>Artist name<input data-f="artist_name" value="' + esc(cl.artist_name || '') + '"></label></div>' +
+          '<label>Next steps (client sees this)<textarea data-f="next_steps">' + esc(cl.next_steps || '') + '</textarea></label>' +
+          '<label>Message to client (client sees this)<textarea data-f="message">' + esc(cl.message || '') + '</textarea></label>' +
+          '<label>Private notes (only admins)<textarea data-f="private_notes">' + esc(cl.private_notes || '') + '</textarea></label>' +
+          '<div class="row"><button class="p csave" type="button">Save</button><span class="msg"></span></div>' +
+          '<p class="msg">Agreements</p><ul class="plain">' + docRows + '</ul>' +
+          '<p class="msg">Files</p><ul class="plain cfiles"><li class="msg">Loading...</li></ul>' +
+          (prof ? '<p class="msg">Artist profile</p><dl>' + prof + '</dl>' : '<p class="msg">The client has not filled in their profile yet.</p>') +
+          '</div></details>';
+      }).join('') : '<p class="empty">No clients yet. Add one above.</p>';
+    }
+    $('clist').addEventListener('toggle', async (e) => {
+      const box = e.target; if (!box.open || box.dataset.loaded) return; box.dataset.loaded = 1;
+      const id = box.dataset.cid, ul = box.querySelector('.cfiles');
+      const { data } = await sb.storage.from('client-files').list(id, { sortBy: { column: 'created_at', order: 'desc' } });
+      ul.innerHTML = (data || []).filter((f) => f.name !== '.emptyFolderPlaceholder').map((f) => '<li><span>' + esc(f.name.replace(/^\d+-/, '')) + '</span><a href="#" data-dl="' + esc(id + '/' + f.name) + '">Download</a></li>').join('') || '<li class="msg">No files uploaded yet.</li>';
+    }, true);
+    $('clist').addEventListener('click', async (e) => {
+      const a = e.target.closest('[data-dl]');
+      if (a) { e.preventDefault(); const { data } = await sb.storage.from('client-files').createSignedUrl(a.dataset.dl, 300); if (data) window.open(data.signedUrl, '_blank', 'noopener'); return; }
+      const b = e.target.closest('.csave'); if (!b) return;
+      const box = b.closest('[data-cid]'), upd = {};
+      box.querySelectorAll('[data-f]').forEach((el) => upd[el.dataset.f] = el.value.trim() || (el.dataset.f === 'status' ? 'Onboarding' : null));
+      const { error } = await sb.from('clients').update(upd).eq('id', box.dataset.cid);
+      b.nextElementSibling.textContent = error ? 'Not saved: ' + error.message : 'Saved';
+    });
+    $('addc').onsubmit = async (e) => {
+      e.preventDefault();
+      const f = e.target, row = { full_name: f.full_name.value.trim(), email: f.email.value.trim().toLowerCase(), artist_name: f.artist_name.value.trim() || null, phone: f.phone.value.trim() || null,
+        is_minor: f.is_minor.checked, required_docs: [...$('reqdocs').querySelectorAll('input:checked')].map((i) => i.value),
+        next_steps: 'Review and sign your agreements, upload your music and photos, and complete your artist profile.' };
+      const { error } = await sb.from('clients').insert(row);
+      $('addmsg').textContent = error ? 'Not added: ' + error.message : 'Added. Send them the portal link below.';
+      if (!error) { f.reset(); loadClients(); }
+    };
+    window.HGMG_toClient = (l) => {
+      document.querySelector('.vtabs [data-v=clients]').click();
+      const f = $('addc'); f.full_name.value = l.name || ''; f.email.value = l.email || ''; f.phone.value = l.phone || ''; f.full_name.focus();
+    };
+
     $('login').onsubmit = async (e) => {
       e.preventDefault();
       const { error } = await sb.auth.signInWithOtp({ email: $('em').value.trim(), options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true } });
