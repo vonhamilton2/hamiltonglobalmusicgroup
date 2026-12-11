@@ -23,6 +23,7 @@ window.SITE_CONFIG = {
 
   // Shown by the chat helper and footer
   instagram: 'hamiltongmg',
+  facebook: 'https://www.facebook.com/share/1EFS4RJnpj/',
   location: 'Nashville, Tennessee',
   hours: 'Monday to Friday, 9:00 AM to 5:00 PM'
 };

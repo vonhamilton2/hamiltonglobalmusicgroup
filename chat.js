@@ -18,7 +18,7 @@
     { k: ['cost', 'price', 'fee', 'pay', 'charge', 'rate', 'how much', 'percent'],
       a: 'Every artist\'s plan is different, so we talk through scope and terms one-on-one. ' + go('contact', 'Send us a message') + ' or book a discovery call and we\'ll walk you through it.' },
     { k: ['call', 'book', 'meet', 'schedule', 'appointment', 'talk'],
-      a: 'You can book a discovery call in our ' + go('book', 'booking section') + '.' },
+      a: 'You can request a discovery call through our ' + go('contact', 'contact form') + '. Choose "Request a discovery call" and share your best times.' },
     { k: ['where', 'located', 'location', 'nashville', 'office', 'city', 'remote', 'outside'],
       a: 'We are based in ' + esc(cfg.location || 'Nashville, Tennessee') + ' and work with artists from everywhere, across every genre.' },
     { k: ['genre', 'gospel', 'hip hop', 'rap', 'r&b', 'country', 'pop', 'christian', 'style'],
@@ -28,11 +28,11 @@
     { k: ['hour', 'open', 'when', 'time'],
       a: 'Our hours are ' + esc(cfg.hours || 'Monday to Friday, 9:00 AM to 5:00 PM') + ' (Central).' },
     { k: ['contact', 'email', 'phone', 'reach', 'instagram', 'social'],
-      a: 'Email ' + esc(cfg.contactEmail || '') + (cfg.instagram ? ' or find us on Instagram @' + esc(cfg.instagram) : '') + '. You can also use our ' + go('contact', 'contact form') + '.' },
+      a: 'Email ' + esc(cfg.contactEmail || '') + (cfg.instagram ? ', find us on Instagram @' + esc(cfg.instagram) : '') + (cfg.facebook ? ' or <a href="' + esc(cfg.facebook) + '" target="_blank" rel="noopener">on Facebook</a>' : '') + '. You can also use our ' + go('contact', 'contact form') + '.' },
     { k: ['how long', 'response', 'hear back', 'reply'],
       a: 'Every submission is reviewed with care. Artists who align with our mission are contacted for the next phase of development.' },
     { k: ['news', 'release', 'event', 'showcase', 'update'],
-      a: 'Signings, releases, events and showcases will be posted in our ' + go('news', 'News & updates') + ' section.' }
+      a: 'Follow us on Instagram' + (cfg.instagram ? ' @' + esc(cfg.instagram) : '') + ' for signings, releases, events and showcases.' }
   ];
 
   var css = '.hc-btn{position:fixed;right:20px;bottom:20px;z-index:50;width:60px;height:60px;border-radius:50%;border:1px solid #c2b397;background:#0c0b0a;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.5)}' +
@@ -64,7 +64,7 @@
   }
   function chips() {
     var c = say('', 'bot'); c.className = 'hc-chips';
-    ['How do I join the talent pool?', 'What services do you offer?', 'Where are you located?', 'Book a call'].forEach(function (q) {
+    ['How do I join the talent pool?', 'What services do you offer?', 'Where are you located?', 'Book a discovery call'].forEach(function (q) {
       var b = document.createElement('button'); b.type = 'button'; b.textContent = q;
       b.onclick = function () { ask(q); }; c.appendChild(b);
     });
