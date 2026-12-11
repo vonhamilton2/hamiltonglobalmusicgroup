@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Portal | Hamilton Global Music Group</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+:root{color-scheme:dark;--bg:#0c0b0a;--panel:#131110;--ink:#f1ece2;--soft:#b3a994;--gold:#c2b397;--goldhi:#f5ecd6;--line:#2d2820;--ok:#9cc59a;--goldg:linear-gradient(100deg,#f5ecd6,#c2b397 35%,#a18e6f 58%,#d2c4b1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 "Jost",system-ui,sans-serif}
+a{color:#e9dcc0}
+header{position:relative;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px max(4vw,16px);border-bottom:1px solid var(--line)}
+header::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--goldg)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand img{height:42px;display:block}
+.brand span{font:400 12.5px/1.3 "Jost",sans-serif;letter-spacing:.34em;text-transform:uppercase;border-left:1px solid var(--line);padding-left:12px}
+.brand small{display:block;font-size:10.5px;color:var(--gold);letter-spacing:.26em}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;margin:0}
+h1{font-style:italic;font-weight:500;font-size:clamp(34px,5vw,48px);line-height:1.1}
+h2{font-weight:600;font-size:26px;margin-bottom:12px}
+.label{font:400 12.5px "Jost",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}
+.wrap{max-width:1040px;margin:0 auto;padding:clamp(28px,5vw,56px) max(4vw,16px)}
+button,.btn{font:400 12.5px "Jost",sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:0 18px;min-height:44px;border:1px solid var(--gold);background:none;color:var(--gold);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+button.p,.btn.p{background:var(--goldg);color:#0c0b0a;border-color:#c2b397}
+button:disabled{opacity:.5;cursor:default}
+input,select,textarea{font:300 16px "Jost",sans-serif;padding:11px 12px;background:#100f0d;border:1px solid #3a3328;color:var(--ink);width:100%}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+label{display:grid;gap:6px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.card{border:1px solid var(--line);background:var(--panel);padding:clamp(20px,3vw,30px);margin-bottom:22px}
+#login{max-width:420px;margin:10vh auto;display:grid;gap:14px;text-align:center}
+.msg{color:var(--soft);font-size:14.5px;min-height:1.2em;margin:0}
+.hello{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between;margin-bottom:26px}
+.status{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:22px}
+.pill{display:inline-block;padding:6px 14px;border:1px solid var(--gold);color:var(--goldhi);font:italic 500 21px "Cormorant Garamond",serif}
+.note{border-left:3px solid var(--gold);padding:4px 0 4px 14px;white-space:pre-wrap;color:#e6dfd1}
+.docs{display:grid;gap:12px}
+.doc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:14px 16px;border:1px solid var(--line);background:#0f0e0c}
+.doc b{font-weight:500}.doc small{display:block;color:var(--soft);font-size:13.5px}
+.doc .acts{display:flex;gap:8px;flex-wrap:wrap}
+.signed{color:var(--ok)}
+.files{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.files li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding:10px 12px;border:1px solid var(--line);font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.drop{border:1px dashed #5a4f3e;padding:20px;text-align:center;color:var(--soft)}
+dialog{width:min(920px,96vw);max-height:94vh;padding:0;border:1px solid var(--gold);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+dialog iframe{display:block;width:100%;height:52vh;border:0;border-bottom:1px solid var(--line);background:#0c0b0a}
+dialog form{display:grid;gap:12px;padding:18px 20px}
+.chk{display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:15px;color:var(--ink)}
+.chk input{width:20px;height:20px;flex:none;margin-top:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;border-bottom:1px solid var(--line)}
+.tabs a{padding:10px 14px;text-decoration:none;color:var(--soft);font-size:13px;letter-spacing:.14em;text-transform:uppercase;border-bottom:2px solid transparent}
+.tabs a[aria-current=true]{color:var(--goldhi);border-color:var(--gold)}
+footer{text-align:center;color:var(--soft);font-size:13px;padding:26px 16px;border-top:1px solid var(--line)}
+footer a{color:var(--soft)}
+@media(max-width:720px){.status,.grid2{grid-template-columns:1fr}.doc{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="../"><img src="../img/monogram.png" alt="" width="48" height="42"><span>Hamilton™<small>Client Portal</small></span></a>
+  <button id="out" type="button" hidden>Sign out</button>
+</header>
+
+<form id="login" class="card" hidden>
+  <p class="label">Client portal</p>
+  <h1>Welcome</h1>
+  <p class="msg">Enter the email address you gave us. We'll send you a one-time sign-in link. No password needed.</p>
+  <input id="em" type="email" placeholder="you@example.com" required autocomplete="email" aria-label="Email address">
+  <button class="p" type="submit">Email me a sign-in link</button>
+  <p class="msg" id="lmsg" role="status"></p>
+</form>
+
+<main class="wrap" id="none" hidden>
+  <div class="card" style="text-align:center">
+    <h1>We could not find your client account</h1>
+    <p class="msg" style="margin-top:12px">This portal is for signed and onboarding clients. If you are a client, make sure you signed in with the email address you gave us, or contact <a id="mail2"></a>. Interested in working with us? <a href="../#contact">Send an inquiry</a>.</p>
+  </div>
+</main>
+
+<main class="wrap" id="app" hidden>
+  <div class="hello">
+    <div><p class="label">Client portal</p><h1 id="hi">Welcome</h1></div>
+  </div>
+  <nav class="tabs" aria-label="Portal sections">
+    <a href="#overview" data-t="overview" aria-current="true">Overview</a>
+    <a href="#documents" data-t="documents">Documents</a>
+    <a href="#files" data-t="files">Files</a>
+    <a href="#profile" data-t="profile">My profile</a>
+  </nav>
+
+  <section data-p="overview">
+    <div class="card status">
+      <div><p class="label">Current status</p><span class="pill" id="st">Onboarding</span></div>
+      <div><p class="label">Next steps</p><div class="note" id="next">We will add your next steps here.</div></div>
+    </div>
+    <div class="card" id="msgcard" hidden><p class="label">Message from Dr. Von Hamilton</p><div class="note" id="vmsg"></div></div>
+    <div class="card"><p class="label">To do</p><div id="todo" class="docs"></div></div>
+  </section>
+
+  <section data-p="documents" hidden>
+    <div class="card"><h2>Your documents</h2><p class="msg" style="margin-bottom:16px">Read each agreement carefully. We encourage you to have your own attorney review it before you sign. Your typed name and the date and time are saved as your electronic signature.</p><div id="docs" class="docs"></div></div>
+  </section>
+
+  <section data-p="files" hidden>
+    <div class="card">
+      <h2>Upload music and files</h2>
+      <p class="msg" style="margin-bottom:14px">Send songs, photos, press kits, lyrics or split sheets. Files are private: only you and the HGMG team can open them. Up to 50 MB each.</p>
+      <div class="drop"><input id="up" type="file" multiple aria-label="Choose files to upload" accept="audio/*,image/*,video/*,.pdf,.doc,.docx,.txt,.zip"></div>
+      <p class="msg" id="upmsg" role="status" style="margin-top:10px"></p>
+      <ul class="files" id="flist"></ul>
+    </div>
+  </section>
+
+  <section data-p="profile" hidden>
+    <form class="card" id="pform">
+      <h2>My artist profile</h2>
+      <div class="grid2">
+        <label>Artist or stage name<input name="artist_name"></label>
+        <label>Primary genre<input name="genre"></label>
+        <label>City and state<input name="city"></label>
+        <label>Phone<input name="phone" type="tel"></label>
+        <label>Spotify link<input name="spotify" type="url" placeholder="https://"></label>
+        <label>Apple Music link<input name="apple" type="url" placeholder="https://"></label>
+        <label>YouTube link<input name="youtube" type="url" placeholder="https://"></label>
+        <label>Instagram handle<input name="instagram"></label>
+        <label>TikTok handle<input name="tiktok"></label>
+        <label>Performing rights org (ASCAP, BMI, SESAC)<input name="pro"></label>
+        <label>Publisher, if any<input name="publisher"></label>
+        <label>Distributor, if any<input name="distributor"></label>
+      </div>
+      <label style="margin-top:14px">Your goals for the next 12 months<textarea name="goals" rows="4"></textarea></label>
+      <label style="margin-top:14px">Anything else we should know<textarea name="other" rows="3"></textarea></label>
+      <div class="row" style="margin-top:16px"><button class="p" type="submit">Save my profile</button><span class="msg" id="pmsg" role="status"></span></div>
+    </form>
+  </section>
+</main>
+
+<dialog id="sign" aria-labelledby="sign-h">
+  <iframe id="sframe" title="Agreement"></iframe>
+  <form id="sform" method="dialog">
+    <h2 id="sign-h">Sign</h2>
+    <div class="grid2">
+      <label>Type your full legal name<input id="sname" required autocomplete="name"></label>
+      <label id="rolebox">Signing as<select id="srole"><option>Artist</option><option>Parent or guardian</option></select></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="sok" required> I have read this document, I agree to its terms, and I understand my typed name is my electronic signature with the same effect as a handwritten signature.</label>
+    <div class="row"><button class="p" id="sgo" type="submit">Sign document</button><button type="button" id="sx">Cancel</button><a class="btn" id="sopen" target="_blank" rel="noopener">Open full page</a><span class="msg" id="smsg" role="status"></span></div>
+  </form>
+</dialog>
+
+<footer>Hamilton Global Music Group™ and the HGMG logo are trademarks of Dr. Von Hamilton II. © <span id="yr"></span> Dr. Von Hamilton II. · <a href="../legal/privacy.html">Privacy</a> · <a href="../legal/terms.html">Terms</a></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../site-config.js"></script>
+<script>
+{
+  const cfg = window.SITE_CONFIG || {};
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  $('yr').textContent = new Date().getFullYear();
+  $('mail2').textContent = cfg.contactEmail || ''; $('mail2').href = 'mailto:' + (cfg.contactEmail || '');
+  const fmt = (d) => new Date(d).toLocaleString([], { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const size = (n) => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+
+  // tabs
+  const tab = (t) => {
+    document.querySelectorAll('[data-p]').forEach((s) => s.hidden = s.dataset.p !== t);
+    document.querySelectorAll('.tabs a').forEach((a) => a.setAttribute('aria-current', a.dataset.t === t));
+  };
+  document.querySelector('.tabs').addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { e.preventDefault(); tab(a.dataset.t); history.replaceState(null, '', '#' + a.dataset.t); } });
+
+  if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
+    $('login').hidden = false;
+    $('login').querySelector('button').disabled = true;
+    $('lmsg').textContent = 'The client portal is being set up and will open soon. Questions? Email ' + (cfg.contactEmail || 'us') + '.';
+  } else {
+    const sb = supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+    let me = null, docs = [], sigs = [], cur = null;
+
+    async function show() {
+      const { data: { session } } = await sb.auth.getSession();
+      $('out').hidden = !session; $('login').hidden = !!session;
+      if (!session) { $('app').hidden = true; $('none').hidden = true; return; }
+      const { data } = await sb.from('clients').select('*').limit(1);
+      me = data && data[0];
+      $('none').hidden = !!me; $('app').hidden = !me;
+      if (me) load();
+    }
+    async function load() {
+      $('hi').textContent = 'Welcome, ' + (me.artist_name || me.full_name.split(' ')[0]);
+      $('st').textContent = me.status || 'Onboarding';
+      $('next').textContent = me.next_steps || 'We will add your next steps here soon.';
+      $('msgcard').hidden = !me.message; $('vmsg').textContent = me.message || '';
+      const all = await fetch('../agreements/documents.json').then((r) => r.json()).catch(() => []);
+      const need = new Set([...(me.required_docs || []), ...(me.is_minor ? ['guardian-consent'] : [])]);
+      docs = all.filter((d) => need.has(d.key) || !d.sign);
+      const r = await sb.from('signatures').select('*').order('signed_at', { ascending: false });
+      sigs = r.data || [];
+      drawDocs(); loadFiles(); fillProfile();
+      $('rolebox').hidden = !me.is_minor;
+      tab((location.hash || '#overview').slice(1).replace(/[^a-z]/g, '') || 'overview');
+    }
+    const signedOf = (d) => sigs.filter((s) => s.doc_key === d.key);
+    function drawDocs() {
+      const row = (d) => {
+        const s = signedOf(d), done = d.sign && s.length;
+        const sub = !d.sign ? 'Reference document' : done ? '<span class="signed">Signed by ' + esc(s.map((x) => x.typed_name + (x.signer_role !== 'Artist' ? ' (' + x.signer_role.toLowerCase() + ')' : '')).join(', ')) + ' · ' + fmt(s[0].signed_at) + '</span>' : 'Needs your signature';
+        return '<div class="doc"><div><b>' + esc(d.title) + '</b><small>' + sub + '</small></div><div class="acts">' +
+          '<a class="btn" href="../' + esc(d.file) + '" target="_blank" rel="noopener">View</a>' +
+          (d.sign && (!done || me.is_minor) ? '<button class="p" data-sign="' + esc(d.key) + '" type="button">' + (done ? 'Add guardian signature' : 'Review and sign') + '</button>' : '') + '</div></div>';
+      };
+      $('docs').innerHTML = docs.map(row).join('') || '<p class="msg">No documents yet.</p>';
+      const todo = docs.filter((d) => d.sign && !signedOf(d).length);
+      $('todo').innerHTML = (todo.length ? todo.map(row).join('') : '<p class="msg">You are all caught up on signatures.</p>') +
+        '<p class="msg" style="margin-top:6px">Also: upload your music and photos in <a href="#files" data-go="files">Files</a> and complete <a href="#profile" data-go="profile">My profile</a>.</p>';
+    }
+    document.addEventListener('click', (e) => {
+      const g = e.target.closest('[data-go]'); if (g) { e.preventDefault(); tab(g.dataset.go); }
+      const b = e.target.closest('[data-sign]'); if (!b) return;
+      cur = docs.find((d) => d.key === b.dataset.sign);
+      $('sframe').src = '../' + cur.file; $('sopen').href = '../' + cur.file;
+      $('sign-h').textContent = 'Sign: ' + cur.title;
+      $('sname').value = ''; $('sok').checked = false; $('smsg').textContent = '';
+      $('srole').value = signedOf(cur).length ? 'Parent or guardian' : 'Artist';
+      $('sign').showModal();
+    });
+    $('sx').onclick = () => $('sign').close();
+    $('sform').onsubmit = async (e) => {
+      e.preventDefault();
+      const name = $('sname').value.trim();
+      if (name.length < 3 || !$('sok').checked) { $('smsg').textContent = 'Type your full legal name and check the box.'; return; }
+      $('sgo').disabled = true;
+      const { data: { session } } = await sb.auth.getSession();
+      const { error } = await sb.from('signatures').insert({ client_id: me.id, email: session.user.email, doc_key: cur.key, doc_version: cur.version, doc_title: cur.title,
+        typed_name: name, signer_role: me.is_minor ? $('srole').value : 'Artist', consent: true, user_agent: navigator.userAgent.slice(0, 300) });
+      $('sgo').disabled = false;
+      if (error) { $('smsg').textContent = 'Not signed: ' + error.message; return; }
+      $('sign').close();
+      const r = await sb.from('signatures').select('*').order('signed_at', { ascending: false }); sigs = r.data || []; drawDocs();
+    };
+
+    async function loadFiles() {
+      const { data, error } = await sb.storage.from('client-files').list(me.id, { sortBy: { column: 'created_at', order: 'desc' } });
+      if (error) { $('flist').innerHTML = '<li>Could not load files.</li>'; return; }
+      $('flist').innerHTML = (data || []).filter((f) => f.name !== '.emptyFolderPlaceholder').map((f) =>
+        '<li><span>' + esc(f.name.replace(/^\d+-/, '')) + '</span><span class="msg">' + size(f.metadata?.size || 0) + ' · ' + fmt(f.created_at) +
+        ' · <a href="#" data-dl="' + esc(f.name) + '">Download</a></span></li>').join('') || '<li class="msg">No files yet.</li>';
+    }
+    $('flist').addEventListener('click', async (e) => {
+      const a = e.target.closest('[data-dl]'); if (!a) return; e.preventDefault();
+      const { data } = await sb.storage.from('client-files').createSignedUrl(me.id + '/' + a.dataset.dl, 120);
+      if (data) window.open(data.signedUrl, '_blank', 'noopener');
+    });
+    $('up').onchange = async (e) => {
+      const fs = [...e.target.files]; let ok = 0;
+      for (const f of fs) {
+        if (f.size > 50 * 1048576) { $('upmsg').textContent = f.name + ' is over 50 MB. Send a Google Drive or Dropbox link instead.'; continue; }
+        $('upmsg').textContent = 'Uploading ' + f.name + '...';
+        const clean = f.name.replace(/[^\w.\- ]+/g, '').slice(-120) || 'file';
+        const { error } = await sb.storage.from('client-files').upload(me.id + '/' + Date.now() + '-' + clean, f);
+        if (error) { $('upmsg').textContent = 'Could not upload ' + f.name + ': ' + error.message; } else ok++;
+      }
+      if (ok) $('upmsg').textContent = ok + (ok === 1 ? ' file' : ' files') + ' uploaded. Thank you!';
+      e.target.value = ''; loadFiles();
+    };
+
+    function fillProfile() {
+      const p = me.profile || {};
+      [...$('pform').elements].forEach((el) => { if (el.name) el.value = p[el.name] ?? (el.name === 'artist_name' ? me.artist_name || '' : el.name === 'phone' ? me.phone || '' : ''); });
+    }
+    $('pform').onsubmit = async (e) => {
+      e.preventDefault();
+      const p = {}; [...$('pform').elements].forEach((el) => { if (el.name) p[el.name] = el.value.trim(); });
+      const { error } = await sb.rpc('save_my_profile', { p });
+      $('pmsg').textContent = error ? 'Not saved: ' + error.message : 'Saved. Thank you!';
+      if (!error) me.profile = p;
+    };
+
+    $('login').onsubmit = async (e) => {
+      e.preventDefault();
+      const { error } = await sb.auth.signInWithOtp({ email: $('em').value.trim(), options: { emailRedirectTo: location.origin + location.pathname } });
+      $('lmsg').textContent = error ? 'Could not send: ' + error.message : 'Check your email for your sign-in link.';
+    };
+    $('out').onclick = async () => { await sb.auth.signOut(); show(); };
+    sb.auth.onAuthStateChange(() => show());
+    show();
+  }
+}
+</script>
+</body>
+</html>
