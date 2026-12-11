@@ -59,6 +59,12 @@ ul.plain a{color:#e9dcc0}
 ul.plain li{padding:8px 10px;border:1px solid var(--line);font-size:14.5px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 @media(max-width:620px){.g2{grid-template-columns:1fr}}
 @media(max-width:620px){.lead summary{grid-template-columns:1fr}dl{grid-template-columns:1fr}}
+.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.agent{text-align:left;padding:18px;border:1px solid var(--line);background:rgba(255,255,255,.02);min-height:120px}
+.agent b{display:block;color:#f5ecd6;font-size:17px;margin-bottom:6px}.agent span{color:var(--soft);font-size:14px;line-height:1.5}
+.agent[aria-pressed=true]{border-color:var(--gold)}
+textarea{width:100%;font:inherit;padding:10px;background:#141210;color:inherit;border:1px solid var(--line)}
+@media(max-width:860px){.agrid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.agrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -73,7 +79,7 @@ ul.plain li{padding:8px 10px;border:1px solid var(--line);font-size:14.5px;displ
 </form>
 
 <main class="wrap" id="app" hidden>
-  <nav class="vtabs" aria-label="Back office sections"><button type="button" data-v="leads" aria-pressed="true">Leads</button><button type="button" data-v="clients" aria-pressed="false">Clients</button><button type="button" data-v="documents" aria-pressed="false">Documents</button></nav>
+  <nav class="vtabs" aria-label="Back office sections"><button type="button" data-v="leads" aria-pressed="true">Leads</button><button type="button" data-v="clients" aria-pressed="false">Clients</button><button type="button" data-v="documents" aria-pressed="false">Documents</button><button type="button" data-v="agents" aria-pressed="false">AI Agents</button></nav>
   <section data-view="leads">
   <div class="stats" id="stats"></div>
   <div class="bar">
@@ -108,10 +114,26 @@ ul.plain li{padding:8px 10px;border:1px solid var(--line);font-size:14.5px;displ
     <div class="panel"><p class="msg">Templates open in a new tab. Use "Print or save PDF" on each page for a paper copy. Have an entertainment attorney review each agreement before first use.</p></div>
     <div class="doclist" id="dlist"></div>
   </section>
+
+  <section data-view="agents" hidden>
+    <div class="panel">
+      <h1 style="font-size:26px;margin-bottom:6px">Von's AI Agents</h1>
+      <p class="msg" style="margin:0">Pick an agent, choose a lead or client (or type the details), then open it in Claude or copy the instructions. Each agent writes in Dr. Von's voice and follows HGMG's standards. Always review before sending; nothing is sent automatically.</p>
+    </div>
+    <div class="agrid" id="agrid"></div>
+    <form class="panel" id="arun" hidden>
+      <h2 id="aname" style="font-size:24px;margin:0 0 4px"></h2>
+      <p class="msg" id="adesc" style="margin:0 0 12px"></p>
+      <label>Use details from<select id="asrc"><option value="">Type my own details</option></select></label>
+      <label style="margin-top:10px">Details<textarea id="ain" rows="6" placeholder="Paste the inquiry, client notes, song idea, contract clause, or anything the agent needs."></textarea></label>
+      <div class="row" style="margin-top:14px"><button class="p" type="submit">Open in Claude</button><button type="button" id="acopy">Copy instructions</button><span class="msg" id="amsg" role="status"></span></div>
+    </form>
+  </section>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 <script src="../site-config.js"></script>
+<script src="agents.js" defer></script>
 <script>
 {
   const cfg = window.SITE_CONFIG || {};
@@ -182,6 +204,7 @@ ul.plain li{padding:8px 10px;border:1px solid var(--line);font-size:14.5px;displ
       document.querySelectorAll('.vtabs button').forEach((x) => x.setAttribute('aria-pressed', x === b));
       document.querySelectorAll('[data-view]').forEach((v) => v.hidden = v.dataset.view !== b.dataset.v);
       if (b.dataset.v === 'clients') loadClients();
+      if (b.dataset.v === 'agents') { if (!clients.length) loadClients(); window.HGMG_AGENT_DATA = () => ({ leads, clients }); window.HGMG_AGENTS_READY && window.HGMG_AGENTS_READY(); }
     });
     $('plink').textContent = location.origin + location.pathname.replace(/portal\/?(index\.html)?$/, 'client/');
     let docs = [], clients = [], sigs = [];
