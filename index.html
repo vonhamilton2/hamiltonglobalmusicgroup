@@ -132,11 +132,16 @@ header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 nav{display:flex;flex-wrap:wrap;gap:0 24px}
 nav a{text-decoration:none;font:400 12.5px "Jost",sans-serif;letter-spacing:.2em;text-transform:uppercase;padding:12px 0;color:var(--soft)}
 nav a:hover{color:var(--gold)}
+nav a.login{color:var(--gold)}
+nav a.login:first-of-type{}
+#mainnav a[href="client/"]{border:1px solid rgba(194,179,151,.5);padding:8px 12px;align-self:center}
+#mainnav a[href="client/"]::after{display:none}
 .menu{display:none;background:none;border:1px solid var(--line);color:var(--gold);width:46px;height:46px;cursor:pointer;place-items:center}
 .menu span,.menu span::before,.menu span::after{display:block;width:20px;height:1.5px;background:currentColor;position:relative;content:"";transition:transform .2s}
 .menu span::before{position:absolute;top:-6px}.menu span::after{position:absolute;top:6px}
 .menu[aria-expanded=true] span{background:transparent}.menu[aria-expanded=true] span::before{transform:translateY(6px) rotate(45deg)}.menu[aria-expanded=true] span::after{transform:translateY(-6px) rotate(-45deg)}
-@media(max-width:1060px){header .wrap{padding-block:10px}nav{gap:0 16px}nav a{font-size:11.5px;letter-spacing:.14em}.brand span{font-size:13px;letter-spacing:.32em}}
+@media(max-width:1420px){nav{gap:0 16px}nav a{font-size:11.5px;letter-spacing:.13em}.brand span{font-size:13px;letter-spacing:.32em}}
+@media(max-width:1180px){header .wrap{padding-block:10px}}
 @media(max-width:700px){.menu{display:grid}nav{display:none;width:100%;flex-direction:column;gap:0;padding:6px 0 14px;border-top:1px solid var(--line)}nav.open{display:flex}nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}}
 @media(max-width:420px){.brand span{display:none}}
 </style>
@@ -148,7 +153,7 @@ nav a:hover{color:var(--gold)}
     </a>
     <button class="menu" type="button" aria-expanded="false" aria-controls="mainnav" aria-label="Open menu"><span></span></button>
     <nav aria-label="Main" id="mainnav">
-      <a href="#mission">Mission</a><a href="#about">About</a><a href="#team">Team</a><a href="#services">Services</a><a href="#talent">Talent pool</a><a href="#contact">Contact</a>
+      <a href="#mission">Mission</a><a href="#about">About</a><a href="#team">Team</a><a href="#services">Services</a><a href="#talent">Talent pool</a><a href="#contact">Contact</a><a href="shop/">Shop</a><a class="login" href="client/">Client Login</a><a class="login" href="portal/">Admin</a>
     </nav>
   </div>
 </header>
@@ -600,7 +605,7 @@ footer p{margin:0 auto;font-size:13.5px;color:var(--soft)}
 <footer>
   <img src="img/logo.png" alt="Hamilton Global Music Group" width="216" height="110" loading="lazy">
   <div class="vals2">Excellence · Integrity · Artistic Vision · From Nashville to the World</div>
-  <nav class="fnav" aria-label="Footer"><a href="#mission">Mission</a><a href="#team">Team</a><a href="#services">Services</a><a href="#talent">Talent pool</a><a href="#contact">Contact</a></nav>
+  <nav class="fnav" aria-label="Footer"><a href="#mission">Mission</a><a href="#team">Team</a><a href="#services">Services</a><a href="#talent">Talent pool</a><a href="#contact">Contact</a><a href="shop/">Shop</a></nav>
   <a class="ig" href="https://www.instagram.com/hamiltongmg/" target="_blank" rel="noopener" aria-label="Hamilton Global Music Group on Instagram"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg><span>@hamiltongmg</span></a>
   <a class="ig" href="https://www.facebook.com/share/1EFS4RJnpj/" target="_blank" rel="noopener" aria-label="Hamilton Global Music Group on Facebook"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13.2 19v-6h2.1l.4-2.5h-2.5V9c0-.7.3-1.2 1.3-1.2h1.3V5.6c-.3 0-1-.1-1.9-.1-1.9 0-3.1 1.1-3.1 3.2v1.8H8.7V13h2.1v6" fill="currentColor"/></svg><span>Facebook</span></a>
   <nav class="legal" aria-label="Legal"><a href="legal/privacy.html">Privacy</a><a href="legal/data-cookies.html">Data &amp; Cookies</a><a href="legal/terms.html">Terms of Use</a><a href="legal/disclaimer.html">Disclaimer</a><a href="client/">Client Portal</a></nav>
