@@ -65,6 +65,20 @@ ul.plain li{padding:8px 10px;border:1px solid var(--line);font-size:14.5px;displ
 .agent[aria-pressed=true]{border-color:var(--gold)}
 textarea{width:100%;font:inherit;padding:10px;background:#141210;color:inherit;border:1px solid var(--line)}
 @media(max-width:860px){.agrid{grid-template-columns:1fr 1fr}}@media(max-width:560px){.agrid{grid-template-columns:1fr}}
+.h2{font:italic 500 24px "Cormorant Garamond",serif;margin:0 0 12px;color:#f5ecd6}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.g3 label{display:grid;gap:5px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}.g3 .span2{grid-column:span 2}
+.kpis .stat{flex:1 1 170px}.kpis .stat b{font-size:24px}
+.chart{width:100%;height:auto;display:block}.chart text{fill:#b3a994;font:12px Jost,sans-serif}
+.legend{font-size:13px;color:var(--soft)}.legend i{display:inline-block;width:12px;height:12px;margin:0 6px 0 14px;vertical-align:-1px}.li{background:var(--goldg)}.le{background:#5b5245}
+.lr{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}.lr b{font-weight:400;color:#f5ecd6}
+.tscroll{overflow-x:auto}table.t{width:100%;border-collapse:collapse;font-size:14.5px}.t th{text-align:left;font-weight:400;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);border-bottom:1px solid var(--gold);padding:8px}.t td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}.t .n{text-align:right;white-space:nowrap}.t .tr td{color:#f5ecd6;font-weight:500;border-top:1px solid var(--gold)}
+.n.income{color:#c9dcb5}.n.expense,.expense{color:#e3b08a}.pct{color:var(--soft)}.sub{display:block;color:var(--soft);font-size:12.5px}
+.tag{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border:1px solid var(--line)}.tag.income,.tag.paid{color:#c9dcb5;border-color:#4d5c42}.tag.expense,.tag.overdue{color:#e3b08a;border-color:#6b4d36}.tag.sent{color:var(--gold);border-color:var(--gold)}.tag.void{opacity:.6}
+button.sm{min-height:34px;padding:0 10px;font-size:12px}.acts{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.irow{display:grid;grid-template-columns:minmax(0,1fr) 90px 130px auto;gap:8px;margin-bottom:8px}
+.inl{display:flex!important;align-items:center;gap:8px}.itot{margin-left:auto;font-size:15px;color:var(--soft)}.itot b{font:italic 500 26px "Cormorant Garamond",serif;color:var(--gold);margin-left:8px}
+@media(max-width:860px){.g3{grid-template-columns:1fr 1fr}}@media(max-width:560px){.g3{grid-template-columns:1fr}.g3 .span2{grid-column:auto}.irow{grid-template-columns:1fr 70px 100px auto}}
+@media print{header,.vtabs,.bar,#login,form,.row button{display:none!important}body{background:#fff;color:#111}.panel,.stat{background:#fff;border-color:#ccc}.t td,.t th,.lr b,.stat b{color:#111!important}}
 </style>
 </head>
 <body>
@@ -79,8 +93,93 @@ textarea{width:100%;font:inherit;padding:10px;background:#141210;color:inherit;b
 </form>
 
 <main class="wrap" id="app" hidden>
-  <nav class="vtabs" aria-label="Back office sections"><button type="button" data-v="leads" aria-pressed="true">Leads</button><button type="button" data-v="clients" aria-pressed="false">Clients</button><button type="button" data-v="documents" aria-pressed="false">Documents</button><button type="button" data-v="agents" aria-pressed="false">AI Agents</button></nav>
-  <section data-view="leads">
+  <nav class="vtabs" aria-label="Back office sections"><button type="button" data-v="dashboard" aria-pressed="true">Dashboard</button><button type="button" data-v="leads" aria-pressed="false">Leads</button><button type="button" data-v="clients" aria-pressed="false">Clients</button><button type="button" data-v="orders" aria-pressed="false">Orders</button><button type="button" data-v="invoices" aria-pressed="false">Invoices</button><button type="button" data-v="books" aria-pressed="false">Bookkeeping</button><button type="button" data-v="reports" aria-pressed="false">Reports</button><button type="button" data-v="documents" aria-pressed="false">Documents</button><button type="button" data-v="agents" aria-pressed="false">AI Agents</button></nav>
+  <section data-view="dashboard">
+    <div class="row" style="justify-content:space-between;margin-bottom:12px"><h1>Welcome back</h1><button type="button" id="drefresh">Refresh</button></div>
+    <div id="dash-out"><p class="msg">Loading…</p></div>
+  </section>
+
+  <section data-view="orders" hidden>
+    <form class="panel" id="orderf">
+      <h2 class="h2">New order</h2>
+      <div class="g3">
+        <label>Date<input id="odate" type="date" required></label>
+        <label>Type<select id="okind"><option>Service</option><option>Booking</option><option>Merch</option><option>Other</option></select></label>
+        <label>Client (optional)<select id="oclient"></select></label>
+        <label>Customer name *<input id="ocust" required></label>
+        <label>Customer email<input id="oemail" type="email"></label>
+        <label>Item or service *<input id="oitem" required placeholder="e.g. Single production, T-shirt (L)"></label>
+        <label>Quantity<input id="oqty" type="number" min="1" value="1"></label>
+        <label>Amount (total)<input id="oamt" type="number" min="0" step="0.01"></label>
+        <label>Notes<input id="onotes"></label>
+      </div>
+      <div class="row" style="margin-top:14px"><button class="p" type="submit">Save order</button><span class="msg" id="omsg"></span></div>
+    </form>
+    <div class="bar">
+      <select id="okf" aria-label="Order type"><option value="">All types</option><option>Service</option><option>Booking</option><option>Merch</option><option>Other</option></select>
+      <select id="osf" aria-label="Order status"><option value="">All statuses</option><option>new</option><option>in progress</option><option>fulfilled</option><option>paid</option><option>cancelled</option></select>
+      <button type="button" id="ocsv">Download CSV</button>
+    </div>
+    <div id="ords-out"></div>
+  </section>
+
+  <section data-view="invoices" hidden>
+    <form class="panel" id="invf">
+      <h2 class="h2">New invoice</h2>
+      <div class="g3">
+        <label>Invoice number<input id="inum" required></label>
+        <label>Issue date<input id="idate" type="date" required></label>
+        <label>Due date<input id="idue" type="date"></label>
+        <label>Client (optional)<select id="iclient"></select></label>
+        <label>Bill to *<input id="ibill" required></label>
+        <label>Email<input id="iemail" type="email"></label>
+      </div>
+      <p class="msg" style="margin:14px 0 6px">Line items</p>
+      <div id="ilines"></div>
+      <div class="row" style="margin-top:8px"><button type="button" id="iadd" class="sm">Add line</button>
+        <label class="inl">Tax %<input id="itax" type="number" min="0" step="0.01" value="0" style="width:90px"></label>
+        <span class="itot">Total <b id="itotal">$0.00</b></span></div>
+      <label style="margin-top:12px">Notes or payment instructions<textarea id="inotes" placeholder="e.g. Payment due within 14 days. Pay by bank transfer or Zelle."></textarea></label>
+      <div class="row" style="margin-top:14px"><button class="p" type="submit">Save and open invoice</button><span class="msg" id="imsg"></span></div>
+    </form>
+    <div class="bar">
+      <select id="ifs" aria-label="Invoice status"><option value="">All invoices</option><option>draft</option><option>sent</option><option>paid</option><option value="overdue">overdue</option><option>void</option></select>
+      <button type="button" id="icsv">Download CSV</button>
+    </div>
+    <div id="invs-out"></div>
+  </section>
+
+  <section data-view="books" hidden>
+    <form class="panel" id="txf">
+      <h2 class="h2">Record income or an expense</h2>
+      <div class="g3">
+        <label>Date<input id="fdate" type="date" required></label>
+        <label>Type<select id="ftype"></select></label>
+        <label>Category<select id="fcat"></select></label>
+        <label>Amount *<input id="famt" type="number" min="0.01" step="0.01" required></label>
+        <label>Method<select id="fmethod"></select></label>
+        <label>Client (optional)<select id="fclient"></select></label>
+        <label class="span2">Description<input id="fdesc" placeholder="e.g. Studio rental, March single"></label>
+        <label>Notes<input id="fnotes" placeholder="Receipt location, reference"></label>
+      </div>
+      <div class="row" style="margin-top:14px"><button class="p" type="submit">Save entry</button><span class="msg" id="fmsg"></span></div>
+    </form>
+    <div class="bar">
+      <input id="bq" placeholder="Search entries" aria-label="Search entries">
+      <select id="bt" aria-label="Type"><option value="">Income and expenses</option><option value="income">Income</option><option value="expense">Expenses</option></select>
+      <select id="bc" aria-label="Category"></select>
+      <select id="by" aria-label="Year"></select>
+      <button type="button" id="bcsv">Download CSV</button>
+    </div>
+    <div id="books-out"></div>
+  </section>
+
+  <section data-view="reports" hidden>
+    <div class="bar"><select id="ry" aria-label="Year"></select><button type="button" id="rcsv">Download CSV</button><button type="button" id="rprint">Print or save PDF</button></div>
+    <div id="reps-out"></div>
+  </section>
+
+  <section data-view="leads" hidden>
   <div class="stats" id="stats"></div>
   <div class="bar">
     <input id="q" placeholder="Search name, email or details" aria-label="Search">
@@ -134,6 +233,7 @@ textarea{width:100%;font:inherit;padding:10px;background:#141210;color:inherit;b
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
 <script src="../site-config.js"></script>
 <script src="agents.js" defer></script>
+<script src="finance.js" defer></script>
 <script>
 {
   const cfg = window.SITE_CONFIG || {};
@@ -143,13 +243,14 @@ textarea{width:100%;font:inherit;padding:10px;background:#141210;color:inherit;b
     document.body.insertAdjacentHTML('beforeend', '<p class="wrap msg">The portal is not connected yet. Add the Supabase URL and key in site-config.js (see docs/SETUP.md).</p>');
   } else {
     const sb = supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+    window.HGMG_SB = sb;
     let leads = [];
     const fmt = (d) => new Date(d).toLocaleString([], { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
 
     async function show() {
       const { data: { session } } = await sb.auth.getSession();
       $('login').hidden = !!session; $('app').hidden = !session; $('out').hidden = !session;
-      if (session) load();
+      if (session) { load(); window.HGMG_AGENT_DATA = () => ({ leads, clients }); await loadClients(); window.HGMG_FIN && window.HGMG_FIN.show('dashboard'); }
     }
     async function load() {
       const { data, error } = await sb.from('leads').select('*').order('created_at', { ascending: false });
@@ -204,6 +305,7 @@ textarea{width:100%;font:inherit;padding:10px;background:#141210;color:inherit;b
       document.querySelectorAll('.vtabs button').forEach((x) => x.setAttribute('aria-pressed', x === b));
       document.querySelectorAll('[data-view]').forEach((v) => v.hidden = v.dataset.view !== b.dataset.v);
       if (b.dataset.v === 'clients') loadClients();
+      if (['dashboard', 'orders', 'invoices', 'books', 'reports'].includes(b.dataset.v)) window.HGMG_FIN && window.HGMG_FIN.show(b.dataset.v);
       if (b.dataset.v === 'agents') { if (!clients.length) loadClients(); window.HGMG_AGENT_DATA = () => ({ leads, clients }); window.HGMG_AGENTS_READY && window.HGMG_AGENTS_READY(); }
     });
     $('plink').textContent = location.origin + location.pathname.replace(/portal\/?(index\.html)?$/, 'client/');
