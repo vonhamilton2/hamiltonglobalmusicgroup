@@ -93,6 +93,7 @@ footer a{color:var(--soft)}
     <a href="#overview" data-t="overview" aria-current="true">Overview</a>
     <a href="#documents" data-t="documents">Documents</a>
     <a href="#files" data-t="files">Files</a>
+    <a href="#invoices" data-t="invoices">Invoices</a>
     <a href="#profile" data-t="profile">My profile</a>
   </nav>
 
@@ -116,6 +117,14 @@ footer a{color:var(--soft)}
       <div class="drop"><input id="up" type="file" multiple aria-label="Choose files to upload" accept="audio/*,image/*,video/*,.pdf,.doc,.docx,.txt,.zip"></div>
       <p class="msg" id="upmsg" role="status" style="margin-top:10px"></p>
       <ul class="files" id="flist"></ul>
+    </div>
+  </section>
+
+  <section data-p="invoices" hidden>
+    <div class="card">
+      <h2>Your invoices</h2>
+      <p class="msg" style="margin-bottom:14px">Open any invoice to view, print or save it. When a payment link is included, you can pay securely online.</p>
+      <div id="invlist" class="docs"><p class="msg">No invoices yet.</p></div>
     </div>
   </section>
 
@@ -206,7 +215,7 @@ footer a{color:var(--soft)}
       docs = all.filter((d) => need.has(d.key) || !d.sign);
       const r = await sb.from('signatures').select('*').order('signed_at', { ascending: false });
       sigs = r.data || [];
-      drawDocs(); loadFiles(); fillProfile();
+      drawDocs(); loadFiles(); fillProfile(); loadInvoices();
       $('rolebox').hidden = !me.is_minor;
       tab((location.hash || '#overview').slice(1).replace(/[^a-z]/g, '') || 'overview');
     }
@@ -249,6 +258,16 @@ footer a{color:var(--soft)}
       const r = await sb.from('signatures').select('*').order('signed_at', { ascending: false }); sigs = r.data || []; drawDocs();
     };
 
+    async function loadInvoices() {
+      const { data } = await sb.from('invoices').select('id,number,issue_date,due_date,total,status,pay_link').order('issue_date', { ascending: false });
+      const money = (n) => (Number(n) || 0).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+      const day = (d) => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+      const rows = data || [];
+      if (!rows.length) return;
+      $('invlist').innerHTML = rows.map((i) => '<div class="doc"><div><b>Invoice ' + esc(i.number) + ' · ' + money(i.total) + '</b><small>' + (i.status === 'paid' ? 'Paid · thank you' : 'Due ' + (day(i.due_date) || 'on receipt')) + '</small></div>' +
+        '<div class="acts"><a class="btn" href="../invoice/?id=' + encodeURIComponent(i.id) + '">View</a>' +
+        (i.status !== 'paid' && /^https:\/\//i.test(i.pay_link || '') ? '<a class="btn p" href="' + esc(i.pay_link) + '" target="_blank" rel="noopener">Pay online</a>' : '') + '</div></div>').join('');
+    }
     async function loadFiles() {
       const { data, error } = await sb.storage.from('client-files').list(me.id, { sortBy: { column: 'created_at', order: 'desc' } });
       if (error) { $('flist').innerHTML = '<li>Could not load files.</li>'; return; }
