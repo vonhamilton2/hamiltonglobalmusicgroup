@@ -84,7 +84,7 @@ def page(path, title, kicker, body, depth=1, doc=False, key=None, version=None):
     return path
 
 # ---------------------------------------------------------------- website legal pages
-CONTACT = "Hamilton Global Music Group, Nashville, Tennessee · vonhamilton2@gmail.com"
+CONTACT = "Hamilton Global Music Group, Nashville, Tennessee · info@hamiltonglobalmusicgroup.com"
 
 PRIVACY = f"""
 This Privacy Policy explains how {CO} ("HGMG", "we", "us") collects, uses and protects information when you visit hamiltonglobalmusicgroup.com (the "Site"), contact us, submit to our talent pool, or use our client portal.
@@ -92,7 +92,8 @@ This Privacy Policy explains how {CO} ("HGMG", "we", "us") collects, uses and pr
 - **Information you give us:** your name, email address, phone number, city and state, social media handles, music and press links, your artistic goals, messages, and the best times to reach you.
 - **Client portal information:** if you become a client, your sign-in email, the documents you review or sign (including your typed name and the date and time you signed), files you upload such as music, photos and press kits, and notes about your project.
 - **Questions you ask our chat helper:** if the helper cannot answer, your question may be saved so we can follow up.
-- **Basic technical information:** like most websites, our hosting provider may log standard information such as IP address, browser type and pages requested, for security and reliability.
+- **Basic technical information:** like most websites, our hosting provider may log standard information such as IP address, browser type and pages requested, for security and reliability. Our own visit counter records only the page visited, the referring website's name, and phone or computer, with no cookies and nothing that identifies you.
+- **Newsletter:** if you subscribe, your name and email. Every newsletter includes an unsubscribe link, and you can also unsubscribe by emailing us.
 ## How we use it
 - To review talent submissions and respond to inquiries.
 - To schedule calls and manage our working relationship with clients.
@@ -109,7 +110,7 @@ We may also share information if the law requires it, to protect our rights or s
 ## How long we keep it
 We keep talent submissions and inquiries for up to two years unless you ask us to delete them sooner. We keep signed agreements and related records for as long as the agreement is active and for at least seven years afterward, as needed for legal, tax and accounting purposes.
 ## Your choices and rights
-You may ask us to see, correct or delete the personal information we hold about you, or to stop contacting you. Email us at vonhamilton2@gmail.com. We will respond within a reasonable time and may need to confirm your identity. Some information, such as signed agreements, may need to be kept for legal reasons.
+You may ask us to see, correct or delete the personal information we hold about you, or to stop contacting you. Email us at info@hamiltonglobalmusicgroup.com. We will respond within a reasonable time and may need to confirm your identity. Some information, such as signed agreements, may need to be kept for legal reasons.
 ## Security
 We use reputable providers, encrypted connections, sign-in links instead of passwords, and access controls that limit who can see your information. No system is perfectly secure, so please do not send information you consider highly sensitive, such as bank or government ID numbers, through our forms.
 ## Minors
@@ -127,12 +128,13 @@ This Data and Cookie Policy explains what data the Site stores in your browser a
 - **Client and admin portals:** when you sign in, our sign-in provider (Supabase) stores a secure session token in your browser so you stay signed in. It is removed when you sign out.
 - **Fonts:** the Site loads fonts from Google Fonts. Google may receive your IP address when the fonts load.
 - **Booking calendar:** if you open our booking calendar, Google may set its own cookies under Google's privacy policy.
+- **Visit counts:** to understand which pages are helpful, the Site records each page visit with only the page name, the website you came from (site name only), and whether you used a phone or a computer. No cookies are used for this, and we do not record your IP address, name, or any other detail that identifies you.
 ## Data you send us
 Forms on the Site send your information over an encrypted connection to our secure database. Each new submission triggers an email notification to our team. Files uploaded in the client portal are stored in private storage that only you and authorized HGMG staff can open.
 ## Where data is stored
 Our providers may store data in the United States or other countries. By using the Site you understand your information may be processed outside your home country, with appropriate safeguards.
 ## Your choices
-You can block or delete cookies and site data in your browser settings. If you do, the portals will ask you to sign in again. To ask us to delete data you have sent us, email vonhamilton2@gmail.com.
+You can block or delete cookies and site data in your browser settings. If you do, the portals will ask you to sign in again. To ask us to delete data you have sent us, email info@hamiltonglobalmusicgroup.com.
 ## Contact
 {CONTACT}
 """
@@ -402,7 +404,7 @@ Your portal is where you will find your documents, sign agreements, upload files
 - ☐ Complete a split sheet for every unreleased song.
 - ☐ Schedule your first planning session.
 ## Contact
-Dr. Von Hamilton II, Founder &amp; CEO · vonhamilton2@gmail.com · Nashville, Tennessee
+Dr. Von Hamilton II, Founder &amp; CEO · info@hamiltonglobalmusicgroup.com · Nashville, Tennessee
 """
 
 DOCS = [

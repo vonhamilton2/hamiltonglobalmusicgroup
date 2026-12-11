@@ -166,4 +166,6 @@ for p in bp.POSTS:
     ld = '<script type="application/ld+json">' + __import__('json').dumps({"@context": "https://schema.org", "@type": "BlogPosting", "headline": p['title'], "description": p['desc'], "datePublished": p['date'], "author": {"@type": "Person", "name": "Dr. Von Hamilton II"}, "publisher": {"@type": "Organization", "name": "Hamilton Global Music Group"}, "mainEntityOfPage": "https://hamiltonglobalmusicgroup.com/blog-" + p['slug'] + ".html"}) + '</script>'
     page(f"blog-{p['slug']}.html", H.escape(p['title']) + ' | HGMG Blog', H.escape(p['desc']), 'blog.html',
          '\n\n'.join([banner(p['k'], H.escape(p['h1'].split(':')[0]) + (':' if ':' in p['h1'] else ''), H.escape(p['h1'].split(':',1)[1].strip()) if ':' in p['h1'] else '', H.escape(p['desc'])), art, NEWS, ld]))
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import extra_pages; extra_pages.build(page, ROOT)
 print('built')
