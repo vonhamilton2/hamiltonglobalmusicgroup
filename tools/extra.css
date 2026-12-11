@@ -57,3 +57,15 @@ header nav a[aria-current=page]::after{transform:scaleX(1)}
 .nl label.sr{flex:1 1 200px;display:block;font-size:0}
 .nl input{width:100%;font:300 16px "Jost",sans-serif;padding:13px 14px;background:#100f0d;border:1px solid #3a3328;color:var(--ink)}
 .nl .done{flex-basis:100%;margin:8px 0 0}
+/* ---------- Departments ---------- */
+.depts{margin-top:clamp(56px,7vw,96px);text-align:center}
+.depts .dlede{margin:10px auto 0;color:#d8cfbf;font-size:17px}
+.dgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
+.dept{padding:28px 20px;border:1px solid rgba(194,179,151,.25);background:rgba(12,11,10,.6);transition:transform .5s,border-color .5s}
+.dept:hover{transform:translateY(-5px);border-color:rgba(194,179,151,.7)}
+.dept h3{font-size:24px;margin:0 0 8px}
+.dept p{font-size:15.5px;color:var(--soft);margin:0 auto}
+@media(max-width:1000px){.dgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.dgrid{grid-template-columns:1fr}}
+
+.vsig .script .num{font-family:"Cormorant Garamond",Georgia,serif;font-style:normal;font-weight:600;font-size:.62em;letter-spacing:.06em;margin-left:.12em;vertical-align:.12em}

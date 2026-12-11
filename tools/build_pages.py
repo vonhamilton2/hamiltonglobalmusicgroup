@@ -82,7 +82,7 @@ SEAL = '''<svg class="seal" viewBox="0 0 200 200" role="img" aria-label="Hamilto
   <text x="100" y="114" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-size="40" fill="url(#sg)">VH</text>
   <text x="100" y="138" text-anchor="middle" font-family="Jost, sans-serif" font-size="8" letter-spacing="2.5" fill="url(#sg)">EST. NASHVILLE</text>
 </svg>'''
-SIGNATURE = f'''<div class="vsig">{SEAL}<div><span class="script">Dr. Von Hamilton II</span><small>Founder &amp; CEO, Hamilton Global Music Group</small></div></div>'''
+SIGNATURE = f'''<div class="vsig">{SEAL}<div><span class="script">Dr. Von Hamilton <b class="num">II</b></span><small>Founder &amp; CEO, Hamilton Global Music Group</small></div></div>'''
 
 HOME_EXTRA = '''<section class="band explore">
   <div class="wrap">
