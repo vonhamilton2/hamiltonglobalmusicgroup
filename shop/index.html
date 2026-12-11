@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop | Hamilton Global Music Group</title>
+<meta name="description" content="HGMG merchandise is coming soon. Join the list to be first to know when the Hamilton Global Music Group shop opens.">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../legal/doc.css">
+<style>
+main{max-width:980px;text-align:center}
+.hero{position:relative;padding:clamp(28px,5vw,56px) 0 10px}
+.hero img.logo{width:min(320px,70%);height:auto;display:block;margin:0 auto 24px;animation:rise 1.2s cubic-bezier(.2,.7,.2,1) both}
+.soon{font:italic 500 clamp(44px,7vw,84px)/1 "Cormorant Garamond",serif;margin:6px 0 14px;background:linear-gradient(100deg,#f5ecd6,#c2b397 35%,#a18e6f 58%,#d2c4b1);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 5s ease-in-out infinite alternate}
+.lede{font-size:18px;color:#d8cfbf;margin:0 auto 30px;max-width:40em}
+.items{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:36px 0}
+.item{border:1px solid rgba(194,179,151,.3);padding:26px 14px;background:#100e0c}
+.item svg{width:56px;height:56px;color:#c2b397;margin-bottom:10px}
+.item b{display:block;font:600 21px "Cormorant Garamond",serif}
+.item small{color:var(--soft)}
+form{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:560px;margin:0 auto}
+form input{flex:1 1 260px;font:300 16px "Jost",sans-serif;padding:12px 14px;background:#100f0d;border:1px solid #3a3328;color:var(--ink)}
+form button{font:400 12.5px "Jost",sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:0 22px;min-height:48px;border:0;background:linear-gradient(100deg,#f5ecd6,#c2b397 35%,#a18e6f 58%,#d2c4b1);color:#0c0b0a;cursor:pointer}
+.done{min-height:1.4em;color:var(--soft);margin-top:12px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes shimmer{to{background-position:100% 50%}}
+@media(max-width:760px){.items{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../"><img src="../img/monogram.png" alt="" width="50" height="44"><span>Hamilton<span class="tm">™</span><small>Global Music Group</small></span></a>
+  <div class="tools"><a href="../">Back to website</a></div>
+</header>
+<main>
+  <section class="hero">
+    <img class="logo" src="../img/logo.png" alt="Hamilton Global Music Group" width="531" height="270">
+    <p class="kicker">The HGMG Shop</p>
+    <h1 class="soon">Coming Soon</h1>
+    <p class="lede">Official Hamilton Global Music Group merchandise, made with the same excellence we bring to every artist. Be the first to know when the shop opens.</p>
+    <form id="nf" novalidate>
+      <input id="ne" type="email" placeholder="Your email address" aria-label="Email address" required autocomplete="email">
+      <button type="submit">Notify me</button>
+    </form>
+    <p class="done" id="nd" role="status"></p>
+  </section>
+  <div class="items" aria-label="What is coming">
+    <div class="item"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 10l-12 8 6 10 4-2v28h24V26l4 2 6-10-12-8c-2 4-6 6-10 6s-8-2-10-6z"/></svg><b>Apparel</b><small>Tees and hoodies</small></div>
+    <div class="item"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 34c0-14 9-22 20-22s20 8 20 22"/><path d="M8 36h48l-4 6H12z"/></svg><b>Headwear</b><small>Caps and beanies</small></div>
+    <div class="item"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 20h28l-2 34H20z"/><path d="M24 20c0-6 4-10 8-10s8 4 8 10"/></svg><b>Accessories</b><small>Totes and more</small></div>
+    <div class="item"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="5"/></svg><b>Music</b><small>Artist releases</small></div>
+  </div>
+</main>
+<footer>
+  <nav><a href="../legal/privacy.html">Privacy</a><a href="../legal/terms.html">Terms of Use</a></nav>
+  <p>Hamilton Global Music Group<span class="tm">™</span>, HGMG<span class="tm">™</span> and the HGMG logo are trademarks of Dr. Von Hamilton II, used by Hamilton Global Music Group LLC under license.<br>© 2026 Dr. Von Hamilton II. All rights reserved.</p>
+</footer>
+<script src="../site-config.js"></script>
+<script src="../forms.js"></script>
+<script>
+{
+  const f = document.getElementById('nf'), e = document.getElementById('ne'), d = document.getElementById('nd');
+  f.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const v = e.value.trim();
+    if (!/^\S+@\S+\.\S+$/.test(v)) { d.textContent = 'Please enter a valid email address.'; e.focus(); return; }
+    d.textContent = 'Saving...';
+    (window.HGMG_saveLead ? window.HGMG_saveLead('Shop Waitlist', '', v, '', { Interest: 'HGMG merchandise' }) : Promise.reject())
+      .then(() => { f.reset(); d.textContent = 'You are on the list. We will email you when the shop opens.'; },
+            () => { d.textContent = 'Thank you! The list is not connected yet. Email ' + ((window.SITE_CONFIG || {}).contactEmail || 'us') + ' to be added.'; });
+  });
+}
+</script>
+</body>
+</html>
