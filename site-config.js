@@ -6,7 +6,7 @@
 window.SITE_CONFIG = {
   // Where form messages go if the Leads Portal is not connected yet
   // (opens a pre-filled email to this address).
-  contactEmail: 'vonhamilton2@gmail.com',
+  contactEmail: 'info@hamiltonglobalmusicgroup.com',
 
   // Leads Portal (Supabase). Paste from Supabase > Project Settings > API.
   // These two values are PUBLIC by design: the website can only ADD leads, never read them.
