@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice | Hamilton Global Music Group</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+body{margin:0;font:300 14.5px/1.55 Jost,system-ui,sans-serif;color:#1d1a16;background:#f4f1ea}
+.sheet{max-width:860px;margin:24px auto;background:#fff;box-shadow:0 4px 30px rgba(0,0,0,.08)}
+.hd{background:#0c0b0a;color:#f1ece2;padding:28px 44px;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #c2b397;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hd img{height:64px}.hd h1{font:italic 500 38px "Cormorant Garamond",serif;margin:0;color:#e5d7b8}
+.wrap{padding:32px 44px}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-bottom:26px}
+.k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#8a7a5e}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#8a7a5e;border-bottom:1px solid #c2b397;padding:8px 6px}
+td{padding:10px 6px;border-bottom:1px solid #eee5d4}.n{text-align:right;white-space:nowrap}
+.tot{margin-left:auto;width:min(300px,100%);margin-top:16px}.tot div{display:flex;justify-content:space-between;padding:4px 0}
+.tot .g{border-top:2px solid #c2b397;font-weight:500;font-size:17px;padding-top:8px}
+.pay{display:inline-block;margin-top:20px;padding:14px 26px;background:linear-gradient(100deg,#f5ecd6,#c2b397 35%,#a18e6f 58%,#d2c4b1);color:#0c0b0a;text-decoration:none;font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:13px}
+.paid{display:inline-block;margin-top:20px;padding:8px 16px;border:2px solid #4d7a46;color:#4d7a46;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.sig{margin-top:40px;font:46px "Great Vibes",cursive;color:#8a7344}.sig small{display:block;font:300 12px Jost,sans-serif;color:#6b604e;letter-spacing:.06em}.sig .ii{font:600 .5em "Cormorant Garamond",serif}
+.ft{margin-top:30px;font-size:12px;color:#6b604e;border-top:1px solid #eee5d4;padding-top:12px}
+.bar{max-width:860px;margin:16px auto 0;display:flex;gap:10px;justify-content:flex-end;padding:0 12px}
+.bar button,.bar a{font:400 13px Jost,sans-serif;letter-spacing:.08em;padding:10px 16px;border:1px solid #8a7a5e;background:#fff;color:#1d1a16;cursor:pointer;text-decoration:none}
+.msg{max-width:860px;margin:60px auto;text-align:center;color:#6b604e}
+@media(max-width:640px){.meta{grid-template-columns:1fr}.hd,.wrap{padding-left:20px;padding-right:20px}}
+@media print{body{background:#fff}.bar,.pay{display:none}.sheet{box-shadow:none;margin:0;max-width:none}}
+</style>
+</head>
+<body>
+<div class="bar" id="bar" hidden><button type="button" onclick="print()">Print or save PDF</button><a id="back" href="../client/">Back</a></div>
+<p class="msg" id="msg">Loading your invoice…</p>
+<div class="sheet" id="sheet" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.min.js"></script>
+<script src="../site-config.js"></script>
+<script>
+{
+  const cfg = window.SITE_CONFIG || {};
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const money = (n) => (Number(n) || 0).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+  const nice = (d) => d ? new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : '';
+  const msg = document.getElementById('msg');
+  const id = new URLSearchParams(location.search).get('id') || '';
+  if (document.referrer.includes('/portal/')) document.getElementById('back').href = '../portal/';
+  (async () => {
+    if (!cfg.supabaseUrl || !/^[0-9a-f-]{36}$/i.test(id)) { msg.textContent = 'This invoice link is incomplete.'; return; }
+    const sb = supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) { msg.innerHTML = 'Please <a href="../client/">sign in to your client portal</a> to view this invoice.'; return; }
+    const { data: i, error } = await sb.from('invoices').select('*').eq('id', id).maybeSingle();
+    if (error || !i) { msg.textContent = 'We could not find this invoice on your account. Questions? Email ' + (cfg.contactEmail || 'us') + '.'; return; }
+    const items = i.items || [], sub = items.reduce((s, x) => s + x.qty * x.rate, 0), tax = sub * Number(i.tax_rate || 0) / 100;
+    const safeLink = /^https:\/\//i.test(i.pay_link || '') ? i.pay_link : '';
+    document.title = 'Invoice ' + i.number + ' | Hamilton Global Music Group';
+    document.getElementById('sheet').innerHTML =
+      '<div class="hd"><img src="../img/logo.png" alt="Hamilton Global Music Group"><h1>Invoice</h1></div><div class="wrap">' +
+      '<div class="meta"><div><div class="k">Bill to</div><b>' + esc(i.bill_to) + '</b><br>' + esc(i.bill_email || '') + '</div>' +
+      '<div><div class="k">From</div><b>Hamilton Global Music Group</b><br>Nashville, Tennessee<br>' + esc(cfg.contactEmail || '') + '</div>' +
+      '<div><div class="k">Invoice</div><b>' + esc(i.number) + '</b><br>Issued ' + nice(i.issue_date) + (i.due_date ? '<br>Due ' + nice(i.due_date) : '') + '</div></div>' +
+      '<table><thead><tr><th>Description</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr></thead><tbody>' +
+      items.map((x) => '<tr><td>' + esc(x.desc) + '</td><td class="n">' + esc(x.qty) + '</td><td class="n">' + money(x.rate) + '</td><td class="n">' + money(x.qty * x.rate) + '</td></tr>').join('') + '</tbody></table>' +
+      '<div class="tot"><div><span>Subtotal</span><span>' + money(sub) + '</span></div>' + (Number(i.tax_rate) ? '<div><span>Tax (' + Number(i.tax_rate) + '%)</span><span>' + money(tax) + '</span></div>' : '') +
+      '<div class="g"><span>' + (i.status === 'paid' ? 'Total paid' : 'Total due') + '</span><span>' + money(i.total) + '</span></div></div>' +
+      (i.status === 'paid' ? '<span class="paid">Paid' + (i.paid_date ? ' ' + nice(i.paid_date) : '') + '</span>' : (safeLink ? '<a class="pay" href="' + esc(safeLink) + '" target="_blank" rel="noopener">Pay securely online</a>' : '')) +
+      (i.status === 'void' ? '<span class="paid" style="border-color:#a33;color:#a33">Void</span>' : '') +
+      (i.notes ? '<p style="margin-top:22px;white-space:pre-wrap">' + esc(i.notes) + '</p>' : '') +
+      '<div class="sig">Dr. Von Hamilton <span class="ii">II</span><small>Founder &amp; CEO, Hamilton Global Music Group</small></div>' +
+      '<div class="ft">Thank you for your business. Hamilton Global Music Group™ and the HGMG logo are trademarks of Dr. Von Hamilton II. © ' + new Date().getFullYear() + ' Dr. Von Hamilton II.</div></div>';
+    msg.hidden = true; document.getElementById('sheet').hidden = false; document.getElementById('bar').hidden = false;
+  })();
+}
+</script>
+</body>
+</html>
