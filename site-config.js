@@ -31,14 +31,14 @@ window.SITE_CONFIG = {
   // They never appear on the website itself. Leave a range empty ('') and the message says
   // Dr. Von Hamilton will share a quote instead. Example: 'Artist management': '15% to 20% commission'
   priceRanges: {
-    'Artist management': '',
-    'Music production': '',
-    'Creative development': '',
-    'Artist coaching and mentorship': '',
-    'Career strategy session': '',
-    'Release planning and rollout': '',
-    'EPK and press kit creation': '',
-    'Royalty and PRO setup': '',
-    'Workshops and masterclasses': ''
+    'Artist management': '15–20% commission on earnings, plus pre-approved expenses, with no upfront fees',
+    'Music production': '$1,500–$3,500 per song, including studio time, engineer, musicians and equipment',
+    'Creative development': '$2,500–$7,500 per project, including shoots and production costs',
+    'Artist coaching and mentorship': '$200–$350 per session, or $750–$1,750 per month',
+    'Career strategy session': '$300–$450 for a 60–90 minute session',
+    'Release planning and rollout': '$2,500–$7,500 per single (advertising and PR placements quoted separately)',
+    'EPK and press kit creation': '$750–$2,000, including a photo session',
+    'Royalty and PRO setup': '$350–$950',
+    'Workshops and masterclasses': '$150–$250 per person, or $2,500–$5,000 for a private group (venue included)'
   }
 };
