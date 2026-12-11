@@ -25,6 +25,23 @@
   }
 
   // Exposed for chat.js as well.
+  var LOADED = Date.now();
+  // Spam guard: bots fill the hidden "website" field or submit within two seconds of the page opening.
+  // They get a normal "thank you" but nothing is saved.
+  window.HGMG_isBot = function (form) {
+    var hp = form && form.querySelector('input[name="hp_website"]');
+    return (hp && hp.value.trim() !== '') || (Date.now() - LOADED < 2000);
+  };
+  function addTrap(form) {
+    if (!form || form.querySelector('input[name="hp_website"]')) return;
+    var w = document.createElement('div');
+    w.setAttribute('aria-hidden', 'true');
+    w.style.cssText = 'position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden';
+    w.innerHTML = '<label>Leave this empty<input type="text" name="hp_website" tabindex="-1" autocomplete="off" data-hp="1"></label>';
+    form.appendChild(w);
+  }
+  document.querySelectorAll('form.lead-form, #nf').forEach(addTrap);
+
   window.HGMG_saveLead = function (kind, name, email, phone, details) {
     if (!cfg.supabaseUrl || !cfg.supabaseAnonKey || !window.crypto || !crypto.randomUUID) return Promise.reject(new Error('not connected'));
     var id = crypto.randomUUID();
@@ -58,6 +75,7 @@
 
       var kind = form.dataset.kind, name = '', email = '', phone = '', details = {}, lines = [];
       form.querySelectorAll('input,textarea,select').forEach(function (el) {
+        if (el.dataset.hp) return;
         var v = el.value.trim(); if (!v) return;
         var k = labelFor(form, el);
         lines.push(k + ': ' + v);
@@ -68,7 +86,7 @@
       });
 
       btn.disabled = true; btn.textContent = 'Sending...';
-      window.HGMG_saveLead(kind, name, email, phone, details).then(function () {
+      (window.HGMG_isBot(form) ? Promise.resolve(true) : window.HGMG_saveLead(kind, name, email, phone, details)).then(function () {
         form.reset();
         var topic = details.Topic || details["What's this about?"] || '';
         var range = (cfg.priceRanges || {})[topic] || '';
@@ -89,4 +107,16 @@
     });
     if (btn) btn.dataset.label = btn.textContent;
   });
+
+  // ---------- Privacy-friendly visit counter (no cookies, no IP, no personal details) ----------
+  (function () {
+    if (!cfg.supabaseUrl || !cfg.supabaseAnonKey || navigator.webdriver || !/hamiltonglobalmusicgroup\.com$/.test(location.hostname)) return;
+    var ref = '';
+    try { if (document.referrer) { var h = new URL(document.referrer).hostname.replace(/^www\./, ''); if (h && !/hamiltonglobalmusicgroup\.com$/.test(h)) ref = h.slice(0, 120); } } catch (e) {}
+    var row = { path: (location.pathname || '/').slice(0, 200), ref: ref || null, device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'mobile' : 'desktop' };
+    try {
+      fetch(cfg.supabaseUrl + '/rest/v1/page_views', { method: 'POST', keepalive: true,
+        headers: { apikey: cfg.supabaseAnonKey, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(row) }).catch(function () {});
+    } catch (e) {}
+  })();
 })();
