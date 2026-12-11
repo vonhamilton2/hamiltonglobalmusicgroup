@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /portal/
+Disallow: /supabase/
+Disallow: /docs/
+Disallow: /brand/
+
+Sitemap: https://hamiltonglobalmusicgroup.com/sitemap.xml
