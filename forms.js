@@ -70,7 +70,16 @@
       btn.disabled = true; btn.textContent = 'Sending...';
       window.HGMG_saveLead(kind, name, email, phone, details).then(function () {
         form.reset();
+        var topic = details.Topic || details["What's this about?"] || '';
+        var range = (cfg.priceRanges || {})[topic] || '';
         msg.textContent = 'Thank you, ' + (name.split(' ')[0] || 'friend') + '. We received your ' + kind.toLowerCase() + ' and will be in touch.';
+        if (topic && cfg.priceRanges && topic in cfg.priceRanges) {
+          var r = document.createElement('span'); r.className = 'range';
+          r.textContent = range
+            ? 'For ' + topic.toLowerCase() + ', investment typically starts in the range of ' + range + '. Every artist is different, so Dr. Von Hamilton will contact you to discuss your goals and confirm your exact quote. You can also reach him at ' + cfg.contactEmail + '.'
+            : 'Pricing depends on your goals. Dr. Von Hamilton will contact you to discuss your needs and share a quote. You can also reach him at ' + cfg.contactEmail + '.';
+          msg.appendChild(r);
+        }
       }, function () {
         msg.textContent = 'Your email app should open with your message ready to send. If it does not, email ' + cfg.contactEmail + ' directly.';
         mailto(kind, lines);
