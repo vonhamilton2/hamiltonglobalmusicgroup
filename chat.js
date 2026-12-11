@@ -6,7 +6,8 @@
   if (window.__hgmgChat) return; window.__hgmgChat = 1;
   var cfg = window.SITE_CONFIG || {};
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function go(id, text) { return '<a href="#' + id + '" data-close>' + text + '</a>'; }
+  var PAGES = { talent: 'talent.html', services: 'services.html', contact: 'contact.html', team: 'team.html', about: 'about.html', book: 'contact.html#book', mission: 'about.html#mission', home: './' };
+  function go(id, text) { var base = (document.querySelector('meta[name=hgmg-root]') || {}).content || ''; return '<a href="' + base + (PAGES[id] || ('#' + id)) + '" data-close>' + text + '</a>'; }
 
   var FAQ = [
     { k: ['submit', 'join', 'sign', 'talent', 'audition', 'demo', 'artist', 'apply', 'roster'],
@@ -48,11 +49,11 @@
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var btn = document.createElement('button');
-  btn.className = 'hc-btn'; btn.setAttribute('aria-label', 'Questions? Chat with us');
+  btn.className = 'hc-btn'; btn.setAttribute('aria-label', 'Chat with the Hamilton Concierge');
   btn.innerHTML = '<img src="img/monogram.png" alt="">';
   var box = document.createElement('div');
   box.className = 'hc'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Questions about Hamilton Global Music Group');
-  box.innerHTML = '<div class="hc-h"><b>Ask HGMG</b><button class="hc-x" aria-label="Close">&times;</button></div>' +
+  box.innerHTML = '<div class="hc-h"><b>Hamilton Concierge</b><button class="hc-x" aria-label="Close">&times;</button></div>' +
     '<div class="hc-log" aria-live="polite"></div>' +
     '<form class="hc-f"><input aria-label="Type your question" placeholder="Ask a question..." maxlength="300"><button>Send</button></form>';
   document.body.appendChild(btn); document.body.appendChild(box);
@@ -92,7 +93,7 @@
   var started = false;
   function open() {
     box.classList.add('open');
-    if (!started) { started = true; say('Welcome to Hamilton Global Music Group. How can we help?'); chips(); }
+    if (!started) { started = true; say('Welcome to Hamilton Global Music Group. I\'m the Hamilton Concierge. How can I help you today?'); chips(); }
     input.focus();
   }
   btn.onclick = function () { box.classList.contains('open') ? box.classList.remove('open') : open(); };

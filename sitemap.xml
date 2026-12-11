@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://hamiltonglobalmusicgroup.com/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://hamiltonglobalmusicgroup.com/about.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hamiltonglobalmusicgroup.com/team.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://hamiltonglobalmusicgroup.com/services.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://hamiltonglobalmusicgroup.com/talent.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hamiltonglobalmusicgroup.com/contact.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hamiltonglobalmusicgroup.com/shop/</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://hamiltonglobalmusicgroup.com/legal/privacy.html</loc><priority>0.3</priority></url>
+  <url><loc>https://hamiltonglobalmusicgroup.com/legal/terms.html</loc><priority>0.3</priority></url>
 </urlset>
