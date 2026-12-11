@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HGMG Leads Portal</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0b0a;--panel:#141210;--ink:#f1ece2;--soft:#b3a994;--gold:#c2b397;--line:#2d2820;--goldg:linear-gradient(100deg,#f5ecd6,#c2b397 35%,#a18e6f 58%,#d2c4b1)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 15.5px/1.55 "Jost",system-ui,sans-serif}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px max(4vw,16px);border-bottom:1px solid var(--line);position:relative}
+header::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--goldg)}
+header img{height:40px;display:block}
+h1{font:italic 500 30px "Cormorant Garamond",serif;margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:24px max(4vw,16px)}
+button,.btn{font:400 13px "Jost",sans-serif;letter-spacing:.1em;padding:0 16px;min-height:42px;border:1px solid var(--gold);background:none;color:var(--gold);cursor:pointer}
+button.p{background:var(--goldg);color:#0c0b0a}
+input,select,textarea{font:300 16px "Jost",sans-serif;padding:10px 12px;background:#100f0d;border:1px solid #3a3328;color:var(--ink)}
+#login{max-width:380px;margin:12vh auto;display:grid;gap:14px;padding:28px;border:1px solid var(--line);background:var(--panel)}
+.msg{color:var(--soft);font-size:14px;min-height:1.2em}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.bar input{flex:1 1 220px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.stat{padding:12px 16px;border:1px solid var(--line);background:var(--panel)}
+.stat b{display:block;font:italic 500 28px "Cormorant Garamond",serif;color:var(--gold)}
+.stat span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.lead{border:1px solid var(--line);background:var(--panel);margin-bottom:12px}
+.lead summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px}
+.lead summary::-webkit-details-marker{display:none}
+.kind{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.who b{font-weight:500}.who small{display:block;color:var(--soft)}
+.when{color:var(--soft);font-size:13px;white-space:nowrap}
+.st{font-size:12px;padding:2px 8px;border:1px solid var(--line);margin-left:8px}
+.st.new{border-color:var(--gold);color:var(--gold)}
+.body{padding:0 16px 16px;display:grid;gap:12px}
+dl{display:grid;grid-template-columns:minmax(110px,180px) minmax(0,1fr);gap:6px 14px;margin:0}
+dt{color:var(--soft);font-size:13px}dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+dd a{color:#e9dcc0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+textarea{width:100%;min-height:70px}
+.empty{padding:40px;text-align:center;color:var(--soft);border:1px dashed var(--line)}
+@media(max-width:620px){.lead summary{grid-template-columns:1fr}dl{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><img src="../img/logo.png" alt="Hamilton Global Music Group"><h1>Leads Portal</h1><button id="out" hidden>Sign out</button></header>
+
+<form id="login" hidden>
+  <h1>Sign in</h1>
+  <p class="msg" style="margin:0">Enter your email. We'll send you a one-time sign-in link.</p>
+  <input id="em" type="email" placeholder="you@example.com" required autocomplete="email" aria-label="Email">
+  <button class="p" type="submit">Email me a sign-in link</button>
+  <p class="msg" id="lmsg" role="status"></p>
+</form>
+
+<main class="wrap" id="app" hidden>
+  <div class="stats" id="stats"></div>
+  <div class="bar">
+    <input id="q" placeholder="Search name, email or details" aria-label="Search">
+    <select id="fk" aria-label="Type"><option value="">All types</option></select>
+    <select id="fs" aria-label="Status"><option value="">All statuses</option><option>new</option><option>reviewing</option><option>contacted</option><option>signed</option><option>closed</option></select>
+    <button id="csv" type="button">Download CSV</button>
+  </div>
+  <div id="list"></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="../site-config.js"></script>
+<script>
+{
+  const cfg = window.SITE_CONFIG || {};
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  if (!cfg.supabaseUrl || !cfg.supabaseAnonKey) {
+    document.body.insertAdjacentHTML('beforeend', '<p class="wrap msg">The portal is not connected yet. Add the Supabase URL and key in site-config.js (see docs/SETUP.md).</p>');
+  } else {
+    const sb = supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+    let leads = [];
+    const fmt = (d) => new Date(d).toLocaleString([], { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+
+    async function show() {
+      const { data: { session } } = await sb.auth.getSession();
+      $('login').hidden = !!session; $('app').hidden = !session; $('out').hidden = !session;
+      if (session) load();
+    }
+    async function load() {
+      const { data, error } = await sb.from('leads').select('*').order('created_at', { ascending: false });
+      if (error) { $('list').innerHTML = '<p class="empty">Could not load leads: ' + esc(error.message) + '</p>'; return; }
+      leads = data || [];
+      if (!leads.length) { $('list').innerHTML = '<p class="empty">No leads yet, or this email is not on the admin list.</p>'; }
+      const kinds = [...new Set(leads.map((l) => l.kind))].sort();
+      $('fk').innerHTML = '<option value="">All types</option>' + kinds.map((k) => '<option>' + esc(k) + '</option>').join('');
+      draw();
+    }
+    function draw() {
+      const q = $('q').value.toLowerCase(), k = $('fk').value, s = $('fs').value;
+      const rows = leads.filter((l) => (!k || l.kind === k) && (!s || l.status === s) &&
+        (!q || JSON.stringify([l.name, l.email, l.phone, l.details, l.notes]).toLowerCase().includes(q)));
+      const c = (st) => leads.filter((l) => l.status === st).length;
+      $('stats').innerHTML = [['All leads', leads.length], ['New', c('new')], ['Talent pool', leads.filter((l) => /talent/i.test(l.kind)).length], ['Signed', c('signed')]]
+        .map(([t, n]) => '<div class="stat"><b>' + n + '</b><span>' + t + '</span></div>').join('');
+      if (!leads.length) return;
+      $('list').innerHTML = rows.length ? rows.map((l) => {
+        const d = Object.entries(l.details || {}).map(([a, b]) => '<dt>' + esc(a) + '</dt><dd>' + esc(b) + '</dd>').join('');
+        return '<details class="lead" data-id="' + esc(l.id) + '"><summary><span class="kind">' + esc(l.kind.replace(/ (Submission|Message|Request|Question)$/, '')) + '</span>' +
+          '<span class="who"><b>' + esc(l.name || '(no name)') + '</b><span class="st ' + esc(l.status) + '">' + esc(l.status) + '</span><small>' + esc(l.email) + '</small></span>' +
+          '<span class="when">' + fmt(l.created_at) + '</span></summary><div class="body"><dl>' +
+          '<dt>Email</dt><dd><a href="mailto:' + esc(l.email) + '">' + esc(l.email) + '</a></dd>' +
+          (l.phone ? '<dt>Phone</dt><dd><a href="tel:' + esc(l.phone) + '">' + esc(l.phone) + '</a></dd>' : '') + d + '</dl>' +
+          '<textarea placeholder="Private notes" aria-label="Private notes">' + esc(l.notes || '') + '</textarea>' +
+          '<div class="row"><select aria-label="Status">' + ['new', 'reviewing', 'contacted', 'signed', 'closed'].map((o) => '<option' + (o === l.status ? ' selected' : '') + '>' + o + '</option>').join('') + '</select>' +
+          '<button class="p save" type="button">Save</button><span class="msg"></span></div></div></details>';
+      }).join('') : '<p class="empty">No leads match.</p>';
+    }
+    $('list').addEventListener('click', async (e) => {
+      const b = e.target.closest('.save'); if (!b) return;
+      const box = b.closest('.lead'), id = box.dataset.id, m = box.querySelector('.msg');
+      const upd = { status: box.querySelector('select').value, notes: box.querySelector('textarea').value || null };
+      const { error } = await sb.from('leads').update(upd).eq('id', id);
+      m.textContent = error ? 'Not saved: ' + error.message : 'Saved';
+      if (!error) Object.assign(leads.find((l) => l.id === id), upd);
+    });
+    ['q', 'fk', 'fs'].forEach((id) => $(id).addEventListener('input', draw));
+    $('csv').onclick = () => {
+      const keys = [...new Set(leads.flatMap((l) => Object.keys(l.details || {})))];
+      const head = ['Date', 'Type', 'Status', 'Name', 'Email', 'Phone', ...keys, 'Notes'];
+      const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const lines = [head.map(q).join(','), ...leads.map((l) => [l.created_at, l.kind, l.status, l.name, l.email, l.phone, ...keys.map((k) => (l.details || {})[k]), l.notes].map(q).join(','))];
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' }));
+      a.download = 'hgmg-leads.csv'; a.click();
+    };
+    $('login').onsubmit = async (e) => {
+      e.preventDefault();
+      const { error } = await sb.auth.signInWithOtp({ email: $('em').value.trim(), options: { emailRedirectTo: location.origin + location.pathname, shouldCreateUser: true } });
+      $('lmsg').textContent = error ? 'Could not send: ' + error.message : 'Check your email for the sign-in link.';
+    };
+    $('out').onclick = async () => { await sb.auth.signOut(); show(); };
+    sb.auth.onAuthStateChange(() => show());
+    show();
+  }
+}
+</script>
+</body>
+</html>
