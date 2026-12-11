@@ -61,3 +61,7 @@ create policy "admins manage orders" on public.orders for all to authenticated
 create index if not exists transactions_date_idx on public.transactions (tx_date);
 create index if not exists orders_date_idx on public.orders (order_date);
 create index if not exists invoices_status_idx on public.invoices (status);
+
+-- Table access for signed-in users (row-level security above still limits this to admins).
+grant select, insert, update, delete on public.invoices, public.transactions, public.orders to authenticated;
+grant all on public.invoices, public.transactions, public.orders to service_role;
