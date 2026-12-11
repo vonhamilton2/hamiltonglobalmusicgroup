@@ -1,0 +1,58 @@
+[
+ {
+  "key": "management",
+  "file": "agreements/artist-management-agreement.html",
+  "title": "Artist Management Agreement",
+  "kind": "Agreement",
+  "sign": true,
+  "version": "2026.1"
+ },
+ {
+  "key": "production",
+  "file": "agreements/music-production-agreement.html",
+  "title": "Music Production and Work-for-Hire Agreement",
+  "kind": "Agreement",
+  "sign": true,
+  "version": "2026.1"
+ },
+ {
+  "key": "split-sheet",
+  "file": "agreements/split-sheet.html",
+  "title": "Song Split Sheet",
+  "kind": "Form",
+  "sign": false,
+  "version": "2026.1"
+ },
+ {
+  "key": "nda",
+  "file": "agreements/mutual-nda.html",
+  "title": "Mutual Non-Disclosure Agreement",
+  "kind": "Agreement",
+  "sign": true,
+  "version": "2026.1"
+ },
+ {
+  "key": "media-release",
+  "file": "agreements/media-likeness-release.html",
+  "title": "Media, Name and Likeness Release",
+  "kind": "Release",
+  "sign": true,
+  "version": "2026.1"
+ },
+ {
+  "key": "guardian-consent",
+  "file": "agreements/parent-guardian-consent.html",
+  "title": "Parent or Guardian Consent",
+  "kind": "For artists under 18",
+  "sign": true,
+  "version": "2026.1"
+ },
+ {
+  "key": "welcome",
+  "file": "agreements/welcome-guide.html",
+  "title": "Artist Welcome and Onboarding Guide",
+  "kind": "Welcome",
+  "sign": false,
+  "version": "2026.1"
+ }
+]
